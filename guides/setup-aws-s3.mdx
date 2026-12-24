@@ -128,6 +128,9 @@ Click **Configure** on the S3 card, then **Disconnect**, to remove the connectio
   <Accordion title="Wrong region error">
     S3 bucket names are globally unique, but each bucket is tied to a specific region. The region you enter in Video Downloader Plus must match the region where the bucket was created. Check the bucket details in the S3 Console if you're unsure.
   </Accordion>
+  <Accordion title="Connected, but uploads fail">
+    Uploads from your browser need the CORS rules that Video Downloader Plus sets on your bucket when you connect. If these rules were changed or removed later, click **Configure** on the S3 card, enter your **Access Key ID** again, and click **Save Changes**. The rules are then set again. To see or change them yourself, open the bucket in the S3 Console, go to the **Permissions** tab, find **Cross-origin resource sharing (CORS)**, click **Edit**, and then **Save changes**.
+  </Accordion>
   <Accordion title="Upload timeout">
     On slower or unstable connections, large file transfers can stall. Try pausing and resuming the upload on the Vidow download page — this resets the active connection without losing progress. Also check whether your bucket has any lifecycle rules or policies that might be terminating in-progress multipart uploads.
   </Accordion>
