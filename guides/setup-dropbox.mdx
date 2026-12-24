@@ -56,16 +56,18 @@ The Cloud Sync page shows the current state of your Dropbox token:
 - **Refresh Failed** — Video Downloader Plus could not renew its access. Click **Reconnect** to go through authorization again
 - **Not connected** — There is no active connection. A connection is also switched off after three failed attempts to renew the access. Click **Connect** to authorize again
 
+Reconnecting starts with an empty upload history for this connection and the default folder `Vidow`.
+
 ### Disconnect
 
 To remove the integration from Video Downloader Plus:
 
 1. Go to [vidow.io/cloud-sync](https://vidow.io/cloud-sync)
-2. Click **Configure** on the Dropbox card, then **Disconnect**
+2. Click **Configure** on the Dropbox card, then **Disconnect**, and confirm. If the card shows **Reconnect** instead of **Configure**, reconnect first
 
 Your files in Dropbox are not affected — only the Video Downloader Plus connection and its upload history are removed.
 
-To also revoke access from Dropbox's side, go to [dropbox.com/account/connected_apps](https://www.dropbox.com/account/connected_apps) and remove Video Downloader Plus from the list.
+To also revoke access from Dropbox's side, go to [dropbox.com/account/connected_apps](https://www.dropbox.com/account/connected_apps), open the app (it can be listed as **vidow.io**), and click **Disconnect**.
 
 ## Troubleshooting
 

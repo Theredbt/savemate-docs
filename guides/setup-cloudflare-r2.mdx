@@ -24,7 +24,7 @@ Cloudflare R2 is an S3-compatible object storage service that eliminates egress 
 ## Step 2: Create an R2 API token
 
 1. In the Cloudflare Dashboard, navigate to **R2 Object Storage**
-2. Click **Manage R2 API Tokens**
+2. On the R2 overview page, under **Account Details**, click **Manage** next to **API Tokens** (some versions of the page say **Manage R2 API Tokens**)
 3. Click **Create API token**
 4. Configure the token:
    - **Token name**: something recognizable, like `Video Downloader Plus Uploader`
@@ -43,7 +43,7 @@ R2 exposes an S3-compatible API at an endpoint that includes your Cloudflare Acc
 https://ACCOUNT_ID.r2.cloudflarestorage.com
 ```
 
-Your Account ID appears on the R2 overview page and in the right-hand sidebar of the Cloudflare Dashboard. Substitute it into the URL above to form your endpoint.
+You find your Account ID in the Cloudflare Dashboard, for example on the R2 overview page. Substitute it into the URL above to form your endpoint.
 
 ## Step 4: Add the CORS policy
 
@@ -51,9 +51,9 @@ Uploads from your browser work only when the bucket has a CORS policy:
 
 1. Go to [vidow.io/cloud-sync](https://vidow.io/cloud-sync), sign in, and click **Connect** on the Cloudflare R2 card
 2. Open **How to set up permissions** and copy the CORS policy shown there
-3. In the Cloudflare Dashboard, open your bucket and go to **Settings**
+3. In the Cloudflare Dashboard, open your bucket and go to the **Settings** tab
 4. Under **CORS Policy**, click **Add CORS policy**
-5. Paste the policy and save it
+5. Open the **JSON** tab, paste the policy, and click **Save**
 
 <Warning>This step is required. Without the CORS policy, the connection is saved but uploads fail.</Warning>
 
@@ -91,12 +91,12 @@ R2 follows the same S3 multipart upload protocol as AWS S3:
 
 | Feature | AWS S3 | Cloudflare R2 |
 |---------|--------|---------------|
-| Storage cost | ~$0.023/GB/month | ~$0.015/GB/month |
-| Egress (download) fees | $0.09/GB | **Free** |
+| Storage cost | billed per GB and month | billed per GB and month |
+| Egress (download) fees | billed per GB after a free amount | **Free** |
 | S3 API compatible | Native | Yes |
 | Best for | AWS ecosystem users | Cost-sensitive storage |
 
-The egress cost difference is the main reason to consider R2. If you regularly download or stream your stored videos, those transfers are free with R2 — with S3, you pay $0.09 per GB out. For heavy video workloads, this adds up quickly.
+The egress cost difference is the main reason to consider R2. If you regularly download or stream your stored videos, those transfers are free with R2, while S3 bills them per GB after a free amount. For heavy video workloads, this adds up quickly. For current prices, see the official price pages of [AWS S3](https://aws.amazon.com/s3/pricing/) and [Cloudflare R2](https://developers.cloudflare.com/r2/pricing/).
 
 ## Troubleshooting
 

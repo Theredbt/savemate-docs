@@ -43,7 +43,7 @@ Video Downloader Plus uses Google's **resumable upload** protocol, which is desi
 
 ## Storage location
 
-Video Downloader Plus creates a folder named `Vidow` at the root of your Google Drive. Inside it, videos are normally sorted into folders by website, year, and month. To use another folder, click **Configure** on the Google Drive card and change **Upload Folder**. You can move or rename files inside Drive after the upload without affecting Video Downloader Plus's ability to write new ones.
+Video Downloader Plus creates a folder named `Vidow` at the root of your Google Drive. Inside it, videos are normally sorted into folders by website, year, and month. To use another folder name, click **Configure** on the Google Drive card and change **Upload Folder**. Video Downloader Plus creates that folder; it does not use a folder that you made yourself. You can move or rename files inside Drive after the upload without affecting Video Downloader Plus's ability to write new ones.
 
 ## Managing the connection
 
@@ -55,6 +55,8 @@ The Cloud Sync page shows a live status for each connected provider:
 - **Refresh Failed** — Video Downloader Plus could not renew its access. Click **Reconnect** to go through authorization again
 - **Not connected** — There is no active connection. A connection is also switched off after three failed attempts to renew the access. Click **Connect** to authorize again
 
+Reconnecting starts with an empty upload history for this connection and the default folder `Vidow`.
+
 <Tip>Video Downloader Plus refreshes OAuth tokens automatically, so you should rarely see **Refresh Failed** during normal use.</Tip>
 
 ### Disconnect
@@ -62,10 +64,10 @@ The Cloud Sync page shows a live status for each connected provider:
 To remove the Google Drive connection from Video Downloader Plus:
 
 1. Visit [vidow.io/cloud-sync](https://vidow.io/cloud-sync)
-2. Click **Configure** on the Google Drive card, then **Disconnect**
+2. Click **Configure** on the Google Drive card, then **Disconnect**, and confirm. If the card shows **Reconnect** instead of **Configure**, reconnect first
 3. The connection and its upload history are deleted from Video Downloader Plus — no files in Drive are affected
 
-To also cut off access from Google's side, visit [myaccount.google.com/permissions](https://myaccount.google.com/permissions) and remove Video Downloader Plus from the list of connected apps.
+To also cut off access from Google's side, visit [myaccount.google.com/linkedapps](https://myaccount.google.com/linkedapps) and find the app in the list. It can be listed as **Vidow** or as **Video Downloader Plus**. Click **See details**, then **Remove access**, then **Confirm**.
 
 ## Troubleshooting
 
