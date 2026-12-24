@@ -24,6 +24,8 @@ Video Downloader Plus persists state in two Chrome storage areas — `sync` for 
 
 **Extension preferences** (sync storage): theme, badge display mode, blocked sites list, format filters, default download path, minimum file size threshold.
 
+**Address of each open tab** (local storage): the address of the page that is open in each tab, also when no video was found there. It is stored only on your own computer and is removed when you close the tab. Below we list when a page address is sent to our servers.
+
 **Detected video metadata per tab** (local storage): the page URL where a video was found, detected video stream URLs, video title, thumbnail URL, available quality options, and stream type (HLS, DASH, or direct MP4). For a detected stream, it also includes a copy of the request headers your browser sent, including any cookies, so the video can be fetched the same way. These headers stay in your browser and are not sent to our servers. This data is cleared automatically when the tab closes.
 
 **Authentication state** (sync storage): a flag indicating whether you are signed in and your subscription status. A unique device identifier, used to associate the extension with your account, is kept in local storage.
@@ -66,7 +68,7 @@ The following table covers every permission in Video Downloader Plus's manifest 
 | `tabs` | Associate detected video streams with their originating tab; update the badge icon and stream count per tab; detect tab navigation and closure to clear stale data; open install, uninstall, and download pages |
 | Network monitoring | Watch for video media streams (HLS, DASH, MP4) as pages load and capture the request headers, including any cookies, that are needed to fetch a stream the same way; while a Video Downloader Plus download or cast page is open, note in memory, for about a minute, why that page's own requests failed, so the page can record a short error code (never an address) |
 | Download rules | Manage reliable file saving and the streaming player's network routing |
-| `storage` | Persist extension state: preferences and authentication state in sync storage; detected video data, device identifier, and limit cache in local storage |
+| `storage` | Persist extension state: preferences and authentication state in sync storage; the address of each open tab, detected video data, device identifier, and limit cache in local storage |
 | `downloads` *(optional)* | Requested only when you switch on **Dedicated Folder** in the extension's settings. Lets the extension save direct video files in the folder you name. Never requested upfront |
 | `all_urls` (host permission) | Monitor network requests for video stream detection across all domains; run content scripts for DOM scanning and thumbnail extraction; fetch HLS/DASH manifests from arbitrary CDN origins |
 
