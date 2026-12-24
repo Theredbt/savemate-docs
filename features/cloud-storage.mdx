@@ -6,14 +6,14 @@ description: "Connect Video Downloader Plus to Google Drive, Dropbox, AWS S3, or
 
 <Info>Cloud storage sync is a **Professional** feature. [Upgrade your plan](/billing/plans) to enable it.</Info>
 
-Once you connect a cloud storage provider, Video Downloader Plus can push your downloaded videos there automatically. Files go directly from the download pipeline to your storage bucket or folder — no intermediate step required.
+Once you connect a cloud storage provider, you can send a downloaded streaming video there. You start each upload yourself with **Upload to Cloud** on the Vidow download page. The file goes directly from your browser to your storage bucket or folder.
 
 ## Supported providers
 
 | Provider | Authentication | Upload method | Best for |
 |----------|---------------|---------------|----------|
 | **Google Drive** | OAuth 2.0 | Resumable upload | Personal cloud storage, easy file sharing |
-| **Dropbox** | OAuth 2.0 | Standard API | Cross-platform sync, team folders |
+| **Dropbox** | OAuth 2.0 | Upload session | Cross-platform sync |
 | **AWS S3** | Access Key + Secret | Multipart upload | High-volume workflows, programmatic access |
 | **Cloudflare R2** | Access Key + Secret | Multipart upload (S3-compatible) | Cost-effective object storage with zero egress fees |
 
@@ -29,28 +29,27 @@ Once you connect a cloud storage provider, Video Downloader Plus can push your d
   <Step title="Authenticate">
     For **Google Drive** and **Dropbox**, you'll be redirected through an OAuth flow to grant Video Downloader Plus access to your storage. For **AWS S3** and **Cloudflare R2**, enter your Access Key ID and Secret Access Key — Video Downloader Plus stores these credentials encrypted.
   </Step>
-  <Step title="Start syncing">
-    Connected providers are immediately active. Your next download will be uploaded to the configured destination.
+  <Step title="Upload a video">
+    Connected providers are immediately active. When a streaming download is complete, click **Upload to Cloud** on the Vidow download page, choose the provider, and click **Upload**. Keep the tab open until the upload is finished.
   </Step>
 </Steps>
 
 ## Upload methods
 
-### Direct upload (files under 100MB)
+### Multipart upload (S3 and R2)
 
-Smaller files are sent to the cloud provider in a single request from your browser. This is the fastest path and works for all four providers.
-
-### Multipart upload (S3 and R2, files over 100MB)
-
-For large files on AWS S3 and Cloudflare R2, Video Downloader Plus splits the content into parts and uploads them concurrently:
+On AWS S3 and Cloudflare R2, Video Downloader Plus splits every file into 10MB parts and uploads them concurrently:
 
 - Parts transfer in parallel, making better use of your available bandwidth
 - You can pause and resume uploads without starting over
-- Supports files up to 50TB
 
 ### Resumable upload (Google Drive)
 
-Google Drive uploads use the Google resumable upload protocol, which handles network drops and timeouts gracefully. If the connection is interrupted, the upload picks up where it left off automatically.
+Google Drive uploads use the Google resumable upload protocol, and the file is sent in 5MB pieces. If a piece fails because of a network problem, it is sent again up to three times, as long as the tab stays open.
+
+### Upload session (Dropbox)
+
+Dropbox files are sent in 8MB pieces, one after another. A piece that fails is also sent again up to three times.
 
 ## Upload history
 
@@ -59,12 +58,11 @@ The Cloud Sync page keeps a log of every upload attempt, so you always know what
 - **Status filters** — Filter by all uploads, completed, failed, or cancelled
 - **File details** — File name, destination provider, size, and timestamp
 - **Direct links** — Jump straight to the file in your cloud storage from the log entry
-- **Retry failed uploads** — Re-trigger uploads that didn't complete due to network or credential issues
 
 ## Managing connections
 
-From the Cloud Sync settings panel you can:
+On the Cloud Sync page you can:
 
-- **Update credentials** — Refresh expired OAuth tokens or replace API keys that have been rotated
-- **Disconnect a provider** — Removes the connection and revokes Video Downloader Plus's access to that storage account
+- **Update credentials** — Click **Reconnect** when Google Drive or Dropbox needs a new sign-in, or **Configure** to replace API keys that have been rotated
+- **Disconnect a provider** — Click **Configure**, then **Disconnect**. This removes the connection and its upload history from Video Downloader Plus. Your files stay in your storage. To also end the access at Google or Dropbox, remove Video Downloader Plus in your account settings there
 - **Request a new provider** — Submit a request to add support for a cloud storage service not currently listed

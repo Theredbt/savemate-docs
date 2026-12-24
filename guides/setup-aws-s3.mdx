@@ -26,7 +26,7 @@ If you haven't set one up yet:
 
 ## Step 2: Create an IAM user
 
-Video Downloader Plus needs a dedicated IAM user with the minimum permissions required to upload files:
+Video Downloader Plus needs a dedicated IAM user with only the permissions it needs to check the bucket, set its CORS rules, and upload files:
 
 1. Open the [IAM Console](https://console.aws.amazon.com/iam/)
 2. Go to **Users** and click **Create user**
@@ -42,23 +42,28 @@ Video Downloader Plus needs a dedicated IAM user with the minimum permissions re
       "Effect": "Allow",
       "Action": [
         "s3:PutObject",
-        "s3:CreateMultipartUpload",
-        "s3:UploadPart",
-        "s3:CompleteMultipartUpload",
+        "s3:GetObject",
+        "s3:DeleteObject",
+        "s3:ListBucket",
         "s3:AbortMultipartUpload",
-        "s3:ListMultipartUploadParts"
+        "s3:ListMultipartUploadParts",
+        "s3:PutBucketCors",
+        "s3:GetBucketCors"
       ],
-      "Resource": "arn:aws:s3:::YOUR-BUCKET-NAME/*"
+      "Resource": [
+        "arn:aws:s3:::YOUR-BUCKET-NAME",
+        "arn:aws:s3:::YOUR-BUCKET-NAME/*"
+      ]
     }
   ]
 }
 ```
 
-Replace `YOUR-BUCKET-NAME` with the name of the bucket you created in Step 1.
+Replace `YOUR-BUCKET-NAME` in both lines with the name of the bucket you created in Step 1. The same policy is shown in the Connect window under **How to set up permissions**.
 
 6. Save the policy, then attach it to the new IAM user
 
-<Warning>Use only the six actions listed above. Do not use the wildcard `s3:*` or attach the managed `AmazonS3FullAccess` policy — those grant far more access than Video Downloader Plus needs.</Warning>
+<Warning>Use only the eight actions listed above. Do not use the wildcard `s3:*` or attach the managed `AmazonS3FullAccess` policy — those grant far more access than Video Downloader Plus needs.</Warning>
 
 ## Step 3: Generate access keys
 
@@ -80,28 +85,25 @@ Replace `YOUR-BUCKET-NAME` with the name of the bucket you created in Step 1.
     Find the AWS S3 card and click **Connect** to open the credentials form.
   </Step>
   <Step title="Enter your credentials">
-    Fill in the four fields:
+    Fill in the fields:
+    - **Bucket Name** — Your S3 bucket name exactly as it appears in the console
+    - **Region** — The AWS region where the bucket lives (e.g., `us-east-1`)
     - **Access Key ID** — The key ID from your IAM user
     - **Secret Access Key** — The secret from the key you created
-    - **Bucket name** — Your S3 bucket name exactly as it appears in the console
-    - **Region** — The AWS region where the bucket lives (e.g., `us-east-1`)
+    - **Upload Folder (optional)** — The folder in the bucket for your videos
   </Step>
   <Step title="Test and save">
-    Video Downloader Plus performs a quick validation against your bucket. If the credentials are correct and the permissions are in place, the connection is saved and you can start syncing.
+    Click **Save Configuration**. Video Downloader Plus checks your bucket and sets its CORS rules. If the credentials are correct and the permissions are in place, the connection is saved. You can then send videos with **Upload to Cloud** on the Vidow download page.
   </Step>
 </Steps>
 
 ## How uploads work
 
-Video Downloader Plus uses **multipart upload** for files larger than 100MB:
+Video Downloader Plus uses **multipart upload** for every file:
 
 - Each file is split into 10MB parts
 - Parts transfer in parallel, which saturates available bandwidth and reduces total upload time
-- Individual parts can be paused and resumed without restarting the whole transfer
-- If a part fails, only that part is retried
-- Multipart upload supports files up to 50TB
-
-Files under 100MB skip the multipart flow and upload in a single direct request, which is faster for smaller videos.
+- You can pause and resume an upload on the Vidow download page without restarting the whole transfer
 
 ## Managing the connection
 
@@ -110,23 +112,23 @@ Files under 100MB skip the multipart flow and upload in a single direct request,
 When you need to replace your IAM access keys:
 
 1. Create a new key pair in the IAM Console
-2. Go to [vidow.io/cloud-sync](https://vidow.io/cloud-sync) and edit the S3 connection
-3. Replace the old credentials with the new ones and save
+2. Go to [vidow.io/cloud-sync](https://vidow.io/cloud-sync) and click **Configure** on the S3 card
+3. Replace the old credentials with the new ones and click **Save Changes**
 
 ### Disconnect
 
-Click disconnect on the S3 card to remove the connection from Video Downloader Plus. Your S3 bucket and all previously uploaded files stay intact — Video Downloader Plus only removes its own stored credentials.
+Click **Configure** on the S3 card, then **Disconnect**, to remove the connection from Video Downloader Plus. Your S3 bucket and all previously uploaded files stay intact — Video Downloader Plus only removes its own stored credentials and the upload history of this connection.
 
 ## Troubleshooting
 
 <AccordionGroup>
   <Accordion title="Access denied error">
-    Check that your IAM policy includes all six required actions: `PutObject`, `CreateMultipartUpload`, `UploadPart`, `CompleteMultipartUpload`, `AbortMultipartUpload`, and `ListMultipartUploadParts`. Also confirm the `Resource` ARN in the policy ends with `/*` and matches your bucket name exactly.
+    Check that your IAM policy includes all eight required actions: `PutObject`, `GetObject`, `DeleteObject`, `ListBucket`, `AbortMultipartUpload`, `ListMultipartUploadParts`, `PutBucketCors`, and `GetBucketCors`. Also confirm that `Resource` lists the bucket twice, once without and once with `/*` at the end, and that both match your bucket name exactly.
   </Accordion>
   <Accordion title="Wrong region error">
     S3 bucket names are globally unique, but each bucket is tied to a specific region. The region you enter in Video Downloader Plus must match the region where the bucket was created. Check the bucket details in the S3 Console if you're unsure.
   </Accordion>
   <Accordion title="Upload timeout">
-    On slower or unstable connections, large file transfers can stall. Try pausing and resuming the upload from the Cloud Sync page — this resets the active connection without losing progress. Also check whether your bucket has any lifecycle rules or policies that might be terminating in-progress multipart uploads.
+    On slower or unstable connections, large file transfers can stall. Try pausing and resuming the upload on the Vidow download page — this resets the active connection without losing progress. Also check whether your bucket has any lifecycle rules or policies that might be terminating in-progress multipart uploads.
   </Accordion>
 </AccordionGroup>

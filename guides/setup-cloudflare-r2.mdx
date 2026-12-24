@@ -45,7 +45,19 @@ https://ACCOUNT_ID.r2.cloudflarestorage.com
 
 Your Account ID appears on the R2 overview page and in the right-hand sidebar of the Cloudflare Dashboard. Substitute it into the URL above to form your endpoint.
 
-## Step 4: Connect in Video Downloader Plus
+## Step 4: Add the CORS policy
+
+Uploads from your browser work only when the bucket has a CORS policy:
+
+1. Go to [vidow.io/cloud-sync](https://vidow.io/cloud-sync), sign in, and click **Connect** on the Cloudflare R2 card
+2. Open **How to set up permissions** and copy the CORS policy shown there
+3. In the Cloudflare Dashboard, open your bucket and go to **Settings**
+4. Under **CORS Policy**, click **Add CORS policy**
+5. Paste the policy and save it
+
+<Warning>This step is required. Without the CORS policy, the connection is saved but uploads fail.</Warning>
+
+## Step 5: Connect in Video Downloader Plus
 
 <Steps>
   <Step title="Open Cloud Sync">
@@ -55,14 +67,15 @@ Your Account ID appears on the R2 overview page and in the right-hand sidebar of
     Find the Cloudflare R2 card and click **Connect** to open the credentials form.
   </Step>
   <Step title="Enter your credentials">
-    Complete all four fields:
+    Complete the fields:
+    - **Bucket Name** — Exactly as it appears in the Cloudflare Dashboard
+    - **R2 Endpoint URL** — Your full R2 endpoint URL including the Account ID
     - **Access Key ID** — The key ID from your R2 API token
     - **Secret Access Key** — The secret from the same token
-    - **Bucket name** — Exactly as it appears in the Cloudflare Dashboard
-    - **Endpoint** — Your full R2 endpoint URL including the Account ID
+    - **Upload Folder (optional)** — The folder in the bucket for your videos
   </Step>
   <Step title="Test and save">
-    Video Downloader Plus tests the connection against your bucket. A successful validation saves the connection and enables cloud sync.
+    Click **Save Configuration**. Video Downloader Plus tests the connection against your bucket. A successful validation saves the connection, but it does not show whether the CORS policy is in place. You can then send videos with **Upload to Cloud** on the Vidow download page.
   </Step>
 </Steps>
 
@@ -70,11 +83,9 @@ Your Account ID appears on the R2 overview page and in the right-hand sidebar of
 
 R2 follows the same S3 multipart upload protocol as AWS S3:
 
-- Files larger than 100MB are divided into 10MB parts (minimum 5MB per part)
+- Every file is divided into 10MB parts
 - Parts upload in parallel for maximum throughput
-- Transfers can be paused and resumed without losing progress
-- Supports files up to 50TB
-- Files under 100MB are sent in a single direct request
+- Transfers can be paused and resumed on the Vidow download page
 
 ## Why choose R2?
 
@@ -95,6 +106,9 @@ The egress cost difference is the main reason to consider R2. If you regularly d
   </Accordion>
   <Accordion title="Permission denied">
     Your R2 API token must have **Object Read & Write** permissions and be explicitly scoped to the bucket you're connecting. Tokens scoped to a different bucket or with read-only permissions will fail. Create a new token with the correct settings if needed.
+  </Accordion>
+  <Accordion title="Connected, but uploads fail">
+    Check the CORS policy of your bucket (Step 4). The connection test does not find a missing CORS policy. For an existing connection, the policy is also shown on the Cloud Sync page under **Configure**.
   </Accordion>
   <Accordion title="Slow uploads">
     R2 routes traffic through Cloudflare's network, and performance is influenced by the location hint you set when creating the bucket. If uploads are consistently slow, try creating a new bucket with a location hint that matches your geography more closely, then update the connection in Video Downloader Plus.

@@ -4,7 +4,7 @@ sidebarTitle: "Video to GIF"
 description: "Convert any video clip into an animated GIF. Control frame rate, dimensions, and duration — processed entirely in your browser."
 ---
 
-<Info>The video to GIF converter is a **Professional** feature. [Upgrade your plan](/billing/plans) to access it.</Info>
+<Info>Without **Professional**, you can use the video to GIF converter 3 times in total (not per day), and you need to be signed in. With [Professional](/billing/plans) there is no limit.</Info>
 
 The Video Downloader Plus video to GIF converter turns any video clip into an animated GIF. Control frame rate, dimensions, and duration to get the exact output you need — everything runs in your browser.
 
@@ -15,13 +15,13 @@ The Video Downloader Plus video to GIF converter turns any video clip into an an
     Go to [vidow.io/tools/video-to-gif](https://vidow.io/tools/video-to-gif).
   </Step>
   <Step title="Upload your video">
-    Click **Upload** or drag a video file onto the page.
+    Click **Choose File** or drag a video file onto the page.
   </Step>
   <Step title="Select the clip range">
     Set the start and end timestamps for the portion of the video you want to convert.
   </Step>
   <Step title="Adjust settings">
-    Set the frame rate, maximum width, and quality level to control GIF size and smoothness.
+    Set the **Frame rate** and the **Output width** to control GIF size and smoothness.
   </Step>
   <Step title="Convert">
     Click **Convert to GIF**. Processing runs entirely in your browser.
@@ -39,14 +39,13 @@ MP4, WebM, MKV, MOV
 
 | Setting | Range | Notes |
 |---------|-------|-------|
-| **Frame rate** | 5 – 30 fps | Lower frame rates reduce file size significantly |
-| **Max width** | 240 – 1080 px | Height scales proportionally |
+| **Frame rate** | 5, 10, 15, or 20 fps | Lower frame rates reduce file size significantly |
+| **Output width** | Original, 640, 480, or 320 px | Height scales proportionally |
 | **Duration** | Up to clip length | Shorter clips produce smaller files |
-| **Quality** | Low / Medium / High | Controls color palette depth and dithering |
 
 ## How it works
 
-GIF conversion runs locally in your browser using a WebAssembly build of FFmpeg. The tool extracts frames from your selected clip, applies palette optimization, and encodes the GIF — entirely on your device. Nothing is uploaded to any server.
+GIF conversion runs locally in your browser. The tool captures frames from your selected clip, applies Floyd-Steinberg dithering, and encodes the GIF — entirely on your device. Nothing is uploaded to any server.
 
 <Tip>
   GIF files are inherently large compared to video. For sharing on messaging apps or social platforms, keep clips under 5 seconds and use a width of 480px or less.

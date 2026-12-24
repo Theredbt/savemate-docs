@@ -26,10 +26,10 @@ Google Drive connects through OAuth 2.0, which means Video Downloader Plus never
   <Step title="Grant permissions">
     Google asks you to confirm that Video Downloader Plus can manage files in your Drive. Video Downloader Plus writes only to a dedicated folder it creates — your existing files and folders remain untouched.
 
-    Click **Allow** to complete the authorization.
+    If Google shows a checkbox that starts with "See, edit, create, and delete", check it. Without it, the connection is refused. Then complete the authorization.
   </Step>
   <Step title="Connection confirmed">
-    You're returned to Video Downloader Plus. The Google Drive card now displays a green **Connected** indicator, and you can start syncing videos.
+    You're returned to Video Downloader Plus. The Google Drive card now displays a green **Connected** indicator, and you can send videos there with **Upload to Cloud** on the Vidow download page.
   </Step>
 </Steps>
 
@@ -37,14 +37,13 @@ Google Drive connects through OAuth 2.0, which means Video Downloader Plus never
 
 Video Downloader Plus uses Google's **resumable upload** protocol, which is designed to handle large files reliably:
 
-- Files smaller than 100MB are sent in a single HTTP request
-- Larger files open a resumable session, which tolerates network interruptions
-- If a transfer drops partway through, it picks up from the last confirmed byte rather than restarting
-- All uploads are chunked into 5MB segments to keep memory usage predictable
+- Every file is sent in a resumable session, in 5MB segments
+- If a segment fails because of a network problem, it is sent again up to three times
+- Keep the Vidow download page open until the upload is finished
 
 ## Storage location
 
-Video Downloader Plus creates a dedicated folder at the root of your Google Drive. Every synced video lands in that folder. You can move or rename files inside Drive after the upload without affecting Video Downloader Plus's ability to write new ones.
+Video Downloader Plus creates a folder named `Vidow` at the root of your Google Drive. Inside it, videos are normally sorted into folders by website, year, and month. To use another folder, click **Configure** on the Google Drive card and change **Upload Folder**. You can move or rename files inside Drive after the upload without affecting Video Downloader Plus's ability to write new ones.
 
 ## Managing the connection
 
@@ -52,19 +51,19 @@ Video Downloader Plus creates a dedicated folder at the root of your Google Driv
 
 The Cloud Sync page shows a live status for each connected provider:
 
-- **Healthy** — The OAuth token is current and uploads are working normally
-- **Broken** — The token was invalidated or expired. Click **Reconnect** to go through authorization again
-- **Revoked** — You removed Video Downloader Plus's access from your Google account. Reconnect from the Cloud Sync page to restore it
+- **Connected** — Uploads can be started
+- **Refresh Failed** — Video Downloader Plus could not renew its access. Click **Reconnect** to go through authorization again
+- **Not connected** — There is no active connection. A connection is also switched off after three failed attempts to renew the access. Click **Connect** to authorize again
 
-<Tip>Video Downloader Plus refreshes OAuth tokens automatically before they expire, so you should rarely see a Broken status during normal use.</Tip>
+<Tip>Video Downloader Plus refreshes OAuth tokens automatically, so you should rarely see **Refresh Failed** during normal use.</Tip>
 
 ### Disconnect
 
 To remove the Google Drive connection from Video Downloader Plus:
 
 1. Visit [vidow.io/cloud-sync](https://vidow.io/cloud-sync)
-2. Open the options on the Google Drive card and choose **Disconnect**
-3. The connection is deleted from Video Downloader Plus — no files in Drive are affected
+2. Click **Configure** on the Google Drive card, then **Disconnect**
+3. The connection and its upload history are deleted from Video Downloader Plus — no files in Drive are affected
 
 To also cut off access from Google's side, visit [myaccount.google.com/permissions](https://myaccount.google.com/permissions) and remove Video Downloader Plus from the list of connected apps.
 
@@ -72,18 +71,18 @@ To also cut off access from Google's side, visit [myaccount.google.com/permissio
 
 <AccordionGroup>
   <Accordion title="Upload fails with a permission error">
-    The most likely cause is an expired or revoked OAuth token. Go to [vidow.io/cloud-sync](https://vidow.io/cloud-sync), disconnect Google Drive, then reconnect and reauthorize. New tokens are issued during the reconnect flow.
+    The most likely cause is an expired or revoked OAuth token. Go to [vidow.io/cloud-sync](https://vidow.io/cloud-sync), click **Reconnect** (or **Connect**) on the Google Drive card, and authorize again. New tokens are issued during this flow.
   </Accordion>
   <Accordion title="Storage quota exceeded">
     Check how much space is available at [drive.google.com/settings](https://drive.google.com/settings). Free Google accounts share 15GB across Drive, Gmail, and Google Photos. If you're running low, free up space in Drive or consider upgrading your Google One storage plan.
   </Accordion>
-  <Accordion title="Connection shows as broken">
+  <Accordion title="Connection shows Refresh Failed or Not connected">
     Google can invalidate a token for several reasons:
 
     - You changed your Google account password
     - You manually removed Video Downloader Plus's access in your Google account settings
     - Google flagged unusual activity on your account
 
-    In any of these cases, click **Reconnect** on the Cloud Sync page to issue a fresh token.
+    In any of these cases, click **Reconnect** (or **Connect**) on the Cloud Sync page to issue a fresh token.
   </Accordion>
 </AccordionGroup>
