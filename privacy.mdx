@@ -43,18 +43,18 @@ Video Downloader Plus does contact our servers in specific situations. These are
 - **Last-resort video detection**: when you open the popup on a page where no HLS stream was found, the page URL is sent to a Video Downloader Plus API endpoint that attempts server-side detection. This also happens when other videos were found. No page content is transmitted — only the URL.
 - **Streaming downloads and casting**: when you download a streaming video or cast a video, the video address, the page address, the title, and the thumbnail are sent to our servers.
 - **Server Fetch downloads**: the page address, the title, and the thumbnail are sent to our servers, which look up the available formats.
-- **Files you open in the Cast Player**: the file is uploaded to our cloud storage so your Chromecast can play it, and is deleted within about 3 hours.
+- **Files you open in the Cast Player**: a file of up to 2 GB is uploaded to our cloud storage as soon as you open it, so your Chromecast can play it, and is deleted within about 3 hours.
 - **Save to library**: when you explicitly click to save a video, the video title, the originating page link, and the thumbnail URL are sent to our servers to create the library entry.
 - **Bug reports**: when you click **Report Issue** in the extension, the page URL, your browser name, and your device identifier are sent. A report from the download page also contains the video address, the video title, and error details.
 - **Download diagnostics**: while a download runs, the download page automatically sends diagnostics such as speed, stream format and errors. When a download fails, it may also send a short code for the kind of network error (for example "blocked by an ad blocker" or "the server's certificate is not valid"). The code never contains an address.
 - **Device association**: a unique identifier is sent on first sign-in to link anonymous usage activity to your account.
 - **Limit checks**: your device identifier is sent to verify remaining downloads and cast sessions under your plan.
-- **Authentication state**: session cookies set by the vidow.io web app are included with API requests to verify your login status. The extension itself never handles credentials — authentication happens entirely through the vidow.io web interface.
+- **Authentication state**: session cookies set by the vidow.io web app are included with API requests to verify your login status. You enter your password only on the vidow.io website, never in the extension.
 - **Outbound link parameters**: links that open vidow.io from the extension include campaign parameters (source, medium, and context), your browser name, and the extension version. These help us understand how the extension drives visits to the website. The pages that open when you install or remove the extension, or after a major update, also receive your device identifier.
 
 ## What Video Downloader Plus does not collect
 
-- **Passwords or login credentials**: authentication is handled via session cookies set on the vidow.io web app. The extension never intercepts, stores, or transmits login credentials.
+- **Passwords**: you enter your Video Downloader Plus password on the vidow.io website, and the extension does not read the passwords you type on any site. The request headers it keeps for a detected stream can include cookies, as described above.
 - **General browsing history**: the extension looks for videos on the pages you visit, and this happens on your device. We never collect your browsing history.
 - **Keystrokes, form data, or mouse activity**: no input monitoring of any kind.
 - **Payment information**: all billing is processed by Stripe server-side. The extension has no access to payment data.
@@ -80,7 +80,7 @@ Video Downloader Plus does not request access to your bookmarks or other extensi
 
 ### OAuth providers (Google Drive, Dropbox)
 
-Video Downloader Plus connects using industry-standard OAuth 2.0. Your Google or Dropbox password is never shared with Video Downloader Plus at any point. The authorization grant is limited to the files that Video Downloader Plus creates in your Google Drive, or to its own app folder in your Dropbox, and can be revoked at any time from your provider's account settings. Refresh tokens are stored encrypted on Video Downloader Plus's servers and rotated automatically before expiry.
+Video Downloader Plus connects using industry-standard OAuth 2.0. Your Google or Dropbox password is never shared with Video Downloader Plus at any point. The access is limited to the files that Video Downloader Plus creates in your Google Drive, or to its own app folder in your Dropbox. We also receive the basic profile and the e-mail address of your Google account, or the e-mail address of your Dropbox account, so you can see which account is connected. You can revoke the access at any time in your provider's account settings. Refresh tokens are stored encrypted on Video Downloader Plus's servers and are used to renew the access automatically.
 
 ### API key providers (AWS S3, Cloudflare R2)
 
@@ -88,7 +88,7 @@ Your access keys are transmitted over HTTPS and stored encrypted on Video Downlo
 
 ## Payment security
 
-All payment processing is handled by [Stripe](https://stripe.com), a PCI DSS Level 1 certified payment processor. Video Downloader Plus never receives, stores, or processes your card number. Payment details are entered directly into Stripe's hosted payment forms, and payment processing communicates the outcome back to Video Downloader Plus without card data ever leaving Stripe's infrastructure.
+All payment processing is handled by [Stripe](https://stripe.com), a PCI DSS Level 1 certified payment processor. Video Downloader Plus never receives, stores, or processes your full card number: you enter it in Stripe's payment form. We keep the brand and type of the card, its last four digits, and its expiry date, together with your billing records.
 
 ## Extension verification
 
@@ -102,7 +102,7 @@ You can permanently delete your account at any time from [vidow.io/settings/prof
 - Erases your saved video library
 - Cancels any active subscription
 
-Some records, such as billing records, are kept, as our [Privacy Policy](https://vidow.io/privacy-policy) explains.
+Some records and files, such as billing records and stored thumbnails, are kept, as our [Privacy Policy](https://vidow.io/privacy-policy) explains.
 
 <Warning>Account deletion cannot be undone. Export or note any data you want to keep before proceeding.</Warning>
 

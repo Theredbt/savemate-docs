@@ -58,7 +58,7 @@ For detailed screenshots, see the [Pin to Toolbar guide](/extension/pinning).
   <Accordion title="AWS S3 / Cloudflare R2">
     - **Verify your credentials** — Confirm that the Access Key ID and Secret Access Key entered in Video Downloader Plus settings are current and correct.
     - **Check bucket permissions** — For AWS S3, use the policy shown in the connection window under **How to set up permissions**. It includes `s3:ListBucket`, `s3:PutObject`, `s3:DeleteObject`, and `s3:PutBucketCors`. For Cloudflare R2, the bucket also needs the CORS policy shown there.
-    - **Confirm the region** — An incorrect region setting will cause all requests to fail. Match the region in Video Downloader Plus settings to the region shown in your bucket configuration.
+    - **Confirm the region (AWS S3)** — An incorrect region setting will cause all requests to fail. Match the region in Video Downloader Plus settings to the region shown in your bucket configuration. For Cloudflare R2, check the **R2 Endpoint URL** instead.
   </Accordion>
 </AccordionGroup>
 
@@ -97,7 +97,7 @@ Free accounts include 3 video downloads per day, at any resolution (up to 4K/8K)
 - **The limit counts your account and your device together** — Signing out or switching to another account in the same browser does not reset it.
 - **Remove the cap permanently** — [Professional plans](/billing/plans) include unlimited downloads with no daily limit.
 
-<Tip>If you regularly need more than 3 downloads per day, [Lifetime Access](/billing/lifetime) is a one-time payment that removes the cap and all other Professional restrictions indefinitely.</Tip>
+<Tip>If you regularly need more than 3 downloads per day, [Lifetime Access](/billing/lifetime) is a one-time payment that gives you everything in Professional, without a daily download limit.</Tip>
 
 ## Cloud upload stuck
 
@@ -129,12 +129,12 @@ Free accounts include 3 video downloads per day, at any resolution (up to 4K/8K)
 <AccordionGroup>
   <Accordion title="Card declined">
     1. Go to [vidow.io/billing](https://vidow.io/billing), open the **Payment Methods** tab, and add a new card with **Add payment method**. Then choose **Make default** in the menu next to it
-    2. If your subscription shows **Past due**, go back to the **Subscription** tab and click **Retry payment**. Your default card is tried first, then your other saved cards. Remove any card you do not want to be charged
+    2. If your subscription shows **Past due**, first remove every saved card you do not want to be charged. Then go back to the **Subscription** tab and click **Retry payment**. Your default card is tried first, then your other saved cards. The card that works becomes your default card
 
     Common reasons for a decline: insufficient funds, an expired card, or automatic fraud protection from your bank. Contact your bank directly if the card should be working.
   </Accordion>
   <Accordion title="Invoice payment failed">
-    Failed invoices can be retried manually from your billing dashboard. Video Downloader Plus also schedules automatic retry attempts after a short delay, so the payment may succeed on its own.
+    If your billing dashboard shows **Retry payment**, you can pay the open invoice of your subscription there. A failed renewal is also tried again automatically over the following days, so the payment may succeed on its own. If the payment for Lifetime Access did not go through, go through the checkout again.
   </Accordion>
   <Accordion title="Subscription not activating after payment">
     Subscription activation relies on a payment confirmation from Stripe. Processing usually takes under a minute, but can occasionally run longer. If your Professional features have not appeared within 5 minutes of payment:

@@ -30,7 +30,7 @@ Once you connect a cloud storage provider, you can send a downloaded streaming v
     For **Google Drive** and **Dropbox**, you'll be redirected through an OAuth flow to grant Video Downloader Plus access to your storage. For **AWS S3** and **Cloudflare R2**, enter your Access Key ID and Secret Access Key — Video Downloader Plus stores these credentials encrypted.
   </Step>
   <Step title="Upload a video">
-    Connected providers are immediately active. When a streaming download is complete, click **Upload to Cloud** on the Vidow download page, choose the provider, and click **Upload**. Keep the tab open until the upload is finished.
+    For Cloudflare R2, first add the CORS policy from the [R2 guide](/guides/setup-cloudflare-r2); without it, uploads fail. When a streaming download is complete, click **Upload to Cloud** on the Vidow download page, choose the provider, and click **Upload**. Keep the tab open until the upload is finished.
   </Step>
 </Steps>
 
