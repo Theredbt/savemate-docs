@@ -1,7 +1,7 @@
 ---
 title: "Video Downloads — Save Streaming Video in Any Quality"
 sidebarTitle: "Video Downloads"
-description: "Video Downloader Plus lets you download streaming video from virtually any website — pick your quality, hit download, and the file lands in your downloads folder."
+description: "Video Downloader Plus lets you download streaming video from many websites — pick your quality, hit download, and the file lands in your downloads folder."
 ---
 
 When Video Downloader Plus detects a video stream, you can pull it down to your device at any quality the stream makes available. The download process handles everything — manifest parsing, concurrent segment fetching, and audio/video merging — without requiring any additional software.
@@ -15,11 +15,11 @@ When Video Downloader Plus detects a video stream, you can pull it down to your 
   <Step title="Open Video Downloader Plus">
     Click the icon to open the popup. You'll see a list of all detected streams on the current page.
   </Step>
-  <Step title="Pick your quality and format">
-    Select the stream you want, then choose a quality tier and output format from the available options.
+  <Step title="Pick your quality">
+    Find the stream you want in the quality you want. The popup mostly lists each quality with its own button.
   </Step>
   <Step title="Initiate the download">
-    Click **Download**. The file will be saved to your browser's download location (or a custom path if you've configured one).
+    Click **Download**. A direct video file is saved in the format it has. A streaming video opens on the Vidow download page. Once the download is complete, choose the output format there and click **Save to Computer**.
   </Step>
 </Steps>
 
@@ -30,7 +30,7 @@ When Video Downloader Plus detects a video stream, you can pull it down to your 
 | Any resolution (SD, HD, Full HD, QHD, 4K, 8K) | 3 downloads per day | Unlimited |
 | 60fps content | 3 downloads per day | Unlimited |
 
-Every resolution — including 4K and 8K — is available on the Free plan. The only difference between Free and Professional is the daily download count, not the quality you can pick.
+Every resolution — including 4K and 8K — is available on the Free plan. Free and Professional differ in the daily download count, not the quality you can pick. Videos with a **Server Fetch** button need Professional.
 
 ## HLS and DASH stream downloads
 
@@ -44,7 +44,7 @@ Adaptive streams are segmented — the video is split into dozens or hundreds of
 Additional capabilities for adaptive streams:
 
 - **Parallel segment fetching** — Concurrent connections mean faster downloads, especially for longer videos
-- **Retry on interruption** — If a download stalls, you can restart it without losing progress
+- **Pause and retry** — **Pause** and **Resume** on the Vidow download page keep your progress. **Retry** starts the download again from the beginning
 - **Automatic audio merging** — When a stream carries audio and video in separate tracks, Video Downloader Plus combines them into one file automatically
 - **Full quality selection** — Every variant declared in the manifest is available to choose from
 - **Live stream recording** — Capture ongoing live broadcasts (Professional plan)
@@ -57,14 +57,14 @@ For direct video files served over HTTP — MP4, WebM, MKV, and similar formats 
 
 **Free users:**
 - 3 downloads per day at any resolution (up to 4K/8K)
-- The daily count resets at midnight
+- The daily count resets at midnight UTC
 
 **Professional users:**
 - Unlimited downloads across all quality levels
 - No daily caps
 
 <Tip>
-  The daily download limit is tracked per device. If you're signed into a Video Downloader Plus account, it ties to your account instead, preventing the limit from being reset by switching browsers.
+  Downloads of your account and of your device are counted together. Signing in or switching browsers while signed in does not reset the limit.
 </Tip>
 
 ## Supported formats
@@ -79,13 +79,13 @@ Video Downloader Plus can download content in 16+ container formats:
 | **Audio** | MP3, AAC, M4A, FLAC, WAV |
 
 <Info>
-  Converting HLS or DASH streams into MP4, MKV, MOV, or WebM is a [Professional feature](/features/format-conversion). Free users receive the native stream format.
+  Saving HLS or DASH streams as MP4 is free. MOV, MKV, and WebM need [Professional](/features/format-conversion).
 </Info>
 
 ## Download settings
 
 You can adjust download behavior from the options page:
 
-- **Download management** — Activates the browser's download management API, giving you more control over save location and file naming. This requires a separate optional browser permission, requested at runtime.
-- **Download path** — Set a folder prefix so Video Downloader Plus organizes files into a subdirectory (e.g., `Video Downloader Plus/` inside your Downloads folder).
+- **Dedicated Folder** — Under **Save Location**. Saves direct video files into one folder and opens a save window for them. This requires a separate optional browser permission, requested when you switch it on.
+- **Folder Name** — Set the folder for direct video files (e.g., `Video Downloader Plus` inside your Downloads folder). It is not used for streaming videos.
 - **File naming** — Filenames are generated from the video title and deduplicated automatically by appending a number if a file with the same name already exists.

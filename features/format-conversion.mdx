@@ -1,12 +1,12 @@
 ---
 title: "Format Conversion — Convert HLS & DASH Streams to MP4, MKV, MOV"
 sidebarTitle: "Format Conversion"
-description: "Convert HLS and DASH streams into standard video containers, or pull out the audio track as MP3 or AAC. All processing happens locally via WebAssembly."
+description: "Save HLS and DASH streams as MP4 for free, or as MKV, MOV, or WebM with Professional. The conversion runs locally in your browser."
 ---
 
-<Info>Format conversion is a **Professional** feature. [Upgrade your plan](/billing/plans) to unlock it.</Info>
+<Info>Saving as MP4 is free. MOV, MKV, and WebM need **Professional**. [Upgrade your plan](/billing/plans) to unlock them.</Info>
 
-Video Downloader Plus can remux HLS (m3u8) and DASH (mpd) streams into standard video containers and extract audio tracks into standalone audio files. Conversion runs entirely inside your browser — nothing is uploaded to a server.
+Video Downloader Plus can save HLS (m3u8) and DASH (mpd) streams in standard video containers. Conversion runs inside your browser — your video is not uploaded to be converted. For some sites, the download itself goes through Vidow's server.
 
 ## Video conversion targets
 
@@ -19,6 +19,8 @@ Video Downloader Plus can remux HLS (m3u8) and DASH (mpd) streams into standard 
 
 ## Audio extraction targets
 
+A stream cannot be saved as an audio file directly. Use the [Audio Extractor](https://vidow.io/tools/audio-extractor) tool on the saved video. It saves MP3, AAC, OGG, WAV, or FLAC. Without Professional, you can use it 3 times in total, and you need to be signed in. With Professional there is no limit.
+
 | Target format | Best for |
 |--------------|----------|
 | **MP3** | Maximum compatibility across every audio player and platform |
@@ -30,14 +32,14 @@ Video Downloader Plus can remux HLS (m3u8) and DASH (mpd) streams into standard 
   <Step title="Detect the stream">
     Video Downloader Plus identifies an HLS or DASH stream on the page and surfaces it in the popup.
   </Step>
-  <Step title="Choose a target format">
-    Select your desired output format from the format picker before starting the download.
+  <Step title="Download the stream">
+    Click **Download** in the popup. The Vidow download page opens and downloads all segments.
   </Step>
-  <Step title="Local processing via WebAssembly">
-    Video Downloader Plus downloads all segments and passes them through a WebAssembly-based media engine running in your browser. No data leaves your device during this step.
+  <Step title="Choose a target format">
+    Once the download is complete, select your desired format under **Output Format**. The conversion runs in your browser.
   </Step>
   <Step title="Save the output file">
-    The finished file is written to your downloads folder in the format you selected.
+    Click **Save to Computer**. The finished file is saved in the format you selected.
   </Step>
 </Steps>
 
@@ -71,7 +73,7 @@ Video Downloader Plus can remux HLS (m3u8) and DASH (mpd) streams into standard 
 
 ## Key details
 
-- **Local-only processing** — The WebAssembly media engine runs entirely in your browser. Your video data stays on your machine.
-- **Lossless quality** — Video Downloader Plus remuxes streams into the target container without re-encoding video or audio, so there is no quality degradation for supported codec combinations.
+- **Local conversion** — The conversion runs in your browser. Your video is not uploaded to be converted.
+- **Quality** — For MP4, MKV, and MOV, Video Downloader Plus remuxes streams into the target container without re-encoding the video. WebM re-encodes the video, which takes longer and can lower the quality slightly.
 - **Automatic track muxing** — HLS and DASH streams with separate audio and video renditions are merged into a single output file before being saved.
-- **DASH SegmentBase passthrough** — When a DASH stream uses SegmentBase (meaning the content is already a standard MP4 with byte-range requests), Video Downloader Plus downloads the file directly and skips the conversion step entirely.
+- **DASH SegmentBase passthrough** — When a DASH stream uses SegmentBase (one complete file read with byte-range requests) and has no separate audio, Video Downloader Plus saves the file as it is. Separate audio is merged in.

@@ -10,7 +10,7 @@ HLS (HTTP Live Streaming) is the dominant adaptive streaming format on the web t
 
 HLS breaks a video into short segments (typically 2–10 seconds each) stored as `.ts` files, then uses an M3U8 playlist file to tell the player which segment to fetch next. This design enables adaptive bitrate switching: the player silently upgrades or degrades quality based on your connection.
 
-For a deeper technical breakdown, see the [HLS glossary entry](/glossary/hls).
+For a deeper technical breakdown, see the HLS entry in the [glossary](/glossary).
 
 ## How to download an HLS stream
 
@@ -28,13 +28,13 @@ For a deeper technical breakdown, see the [HLS glossary entry](/glossary/hls).
     HLS streams typically offer several renditions — 360p, 480p, 720p, 1080p, and sometimes 4K. Select the quality that suits your storage and playback needs.
   </Step>
   <Step title="Start the download">
-    Click **Download**. Video Downloader Plus fetches all segments in parallel, then assembles them into a single output file. Progress is shown in the popup.
+    Click **Download**. Video Downloader Plus fetches all segments in parallel, then assembles them into a single output file. Progress is shown on the Vidow download page that opens.
   </Step>
 </Steps>
 
 ## Converting HLS to MP4
 
-When you download an HLS stream in its native format, you get a `.ts` container. This plays in VLC and most media players, but some devices — particularly mobile ones — handle it poorly. Video Downloader Plus's Professional plan includes in-browser format conversion, so you can target the container that fits your workflow.
+HLS streams are saved as MP4, also on the free plan. The Professional plan adds MOV, MKV, and WebM. You choose the format on the Vidow download page, once the download is complete.
 
 | Format | Best for |
 |--------|----------|
@@ -43,17 +43,17 @@ When you download an HLS stream in its native format, you get a `.ts` container.
 | **MOV** | Apple ecosystem apps and professional video editing on macOS |
 | **WebM** | Web embedding, open-source pipelines, and smaller file sizes |
 
-Conversion runs entirely in your browser using WebAssembly — no files are transmitted to any server during the process.
+Conversion runs in your browser — your video is not uploaded to be converted.
 
-<Info>Format conversion is a [Professional feature](/billing/plans). On the free plan, HLS streams download in their native `.ts` format. VLC Media Player opens `.ts` files without any configuration.</Info>
+<Info>Saving as MP4 is free. MOV, MKV, and WebM need [Professional](/billing/plans).</Info>
 
 ## Live stream recording
 
 Video Downloader Plus can capture ongoing HLS live streams, not just on-demand videos. When you detect a live stream in the popup, the download behaves differently from a standard VOD:
 
-1. Click **Download** to begin recording. Video Downloader Plus starts buffering incoming segments immediately.
+1. Click **Live** in the popup. The Vidow download page opens. If the recording does not start by itself, click **Start Download**.
 2. Segments are fetched and stored as they arrive from the CDN.
-3. Click **Stop** in the popup whenever you want to end the recording.
+3. Click **Pause** on the download page whenever you want to end the recording, then click **Save so far**.
 4. Video Downloader Plus combines all captured segments into a single file for playback or export.
 
 <Note>Live stream recording requires the Professional plan. The recording length is bounded by how long your browser tab remains open and active.</Note>

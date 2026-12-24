@@ -1,7 +1,7 @@
 ---
 title: "Download Vimeo Videos — Enhanced Quality Detection"
 sidebarTitle: "Download from Vimeo"
-description: "Learn how to download Vimeo video files with Video Downloader Plus's dedicated detector — accurate quality levels, real file sizes, and support for embedded players on any site."
+description: "Learn how to download Vimeo video files with Video Downloader Plus's dedicated detector — accurate quality levels, file sizes, and support for embedded players on any site."
 ---
 
 Video Downloader Plus ships a purpose-built Vimeo detector that goes beyond generic stream sniffing. Instead of watching for network requests at the surface level, it intercepts Vimeo's internal player configuration API — the same response the Vimeo player uses to initialize itself. This gives Video Downloader Plus access to data that generic detectors never see.
@@ -11,7 +11,7 @@ Video Downloader Plus ships a purpose-built Vimeo detector that goes beyond gene
 When a Vimeo player loads, it fetches a JSON configuration object that describes every available format, quality level, and CDN URL for that video. Video Downloader Plus captures this configuration before the player processes it, which means:
 
 1. **Progressive MP4 and HLS are both surfaced** — Vimeo serves direct file downloads alongside adaptive streams. Video Downloader Plus presents both, so you can choose the simpler option when it fits your needs.
-2. **File sizes are exact, not estimated** — Progressive MP4 entries carry their actual byte count in the config. What you see in the popup is the real file size, not a guess.
+2. **File sizes for MP4 files** — Progressive MP4 entries can carry their byte count in the config. When Vimeo gives no size, the extension looks it up later, so it can be missing at first.
 3. **All quality renditions are listed** — Vimeo's player UI sometimes hides certain quality options to avoid overwhelming viewers. Video Downloader Plus shows every rendition the API provides, including ones the player never exposes.
 4. **Detection happens on first load** — You do not need to interact with Video Downloader Plus's popup first. As soon as the player config is intercepted, the extension badge activates.
 
@@ -30,7 +30,7 @@ When a Vimeo player loads, it fetches a JSON configuration object that describes
   <Step title="Select your preferred format">
     Two categories of options typically appear:
 
-    - **Progressive MP4** — A direct file hosted on Vimeo's CDN. No segment assembly needed. Download speed depends on your connection and Vimeo's CDN. Exact file sizes shown.
+    - **Progressive MP4** — A direct file hosted on Vimeo's CDN. No segment assembly needed. Download speed depends on your connection and Vimeo's CDN. The file size can be missing at first.
     - **HLS stream** — The adaptive playlist covering the same quality range. Useful when a progressive option is unavailable at the quality you need.
 
     When both formats are available at the same quality, progressive MP4 is generally faster to download since Video Downloader Plus retrieves a single file rather than hundreds of segments.
