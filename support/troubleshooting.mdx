@@ -10,7 +10,7 @@ description: "Step-by-step fixes for the most common Video Downloader Plus probl
 
 <Steps>
   <Step title="Check the stream format">
-    Video Downloader Plus detects HLS (m3u8), DASH (mpd), MP4, and WebM streams. Sites that serve video through proprietary DRM systems typically cannot be detected regardless of settings.
+    Video Downloader Plus detects HLS (m3u8), DASH (mpd), MP4, and WebM streams. Videos with DRM copy protection cannot be downloaded, regardless of settings.
   </Step>
   <Step title="Refresh the page">
     Detection runs at page load. A full refresh gives Video Downloader Plus another opportunity to find the stream before any content is cached by the browser.
@@ -27,9 +27,9 @@ description: "Step-by-step fixes for the most common Video Downloader Plus probl
 
 **A download starts but stops early, or the output file is corrupted.**
 
-- **Check your connection** — HLS downloads fetch many small segments in sequence. A dropped connection can interrupt this process.
+- **Check your connection** — HLS downloads fetch many small segments. A dropped connection can interrupt this process.
 - **Switch to a lower quality** — Smaller files place less strain on slow or unstable connections and are more likely to complete in one pass.
-- **Retry the download** — Video Downloader Plus supports resuming interrupted HLS downloads from where they stopped. Start the download again rather than restarting from the beginning.
+- **Retry the download** — If the download is paused, click **Resume** on the Vidow download page to go on from where it stopped. If it failed, click **Retry** there, which starts the download again.
 - **Clear browser cache** — Stale manifest data can cause the extension to request segments that no longer exist. Clear your cache, refresh the page, and try again.
 - **Verify available disk space** — Make sure the drive you are saving to has enough free space to hold the full video file.
 
@@ -51,13 +51,13 @@ For detailed screenshots, see the [Pin to Toolbar guide](/extension/pinning).
 
 <AccordionGroup>
   <Accordion title="Google Drive / Dropbox">
-    - **Re-authorize the connection** — OAuth tokens expire over time. Go to your Cloud Sync settings, disconnect the provider, and reconnect to generate a fresh token.
-    - **Review granted permissions** — During the OAuth flow, Video Downloader Plus requires specific access scopes. If you declined any permissions, the connection may be partially authorized. Disconnect and reconnect, granting all requested permissions.
+    - **Re-authorize the connection** — OAuth tokens expire over time. Go to your [Cloud Sync page](https://vidow.io/cloud-sync). If the card of your provider says "Connection expired or revoked", click **Reconnect** and allow access again.
+    - **Review granted permissions** — During the OAuth flow, Video Downloader Plus requires specific access scopes. For Google Drive, tick the checkbox that lets Video Downloader Plus work with its files in your Drive. Without it, the connection is refused.
     - **Check storage quota** — Your Google Drive or Dropbox account may be full. Free up space before retrying the upload.
   </Accordion>
   <Accordion title="AWS S3 / Cloudflare R2">
     - **Verify your credentials** — Confirm that the Access Key ID and Secret Access Key entered in Video Downloader Plus settings are current and correct.
-    - **Check bucket permissions** — The IAM user or policy attached to your credentials must include `s3:PutObject` and `s3:CreateMultipartUpload` at minimum.
+    - **Check bucket permissions** — For AWS S3, use the policy shown in the connection window under **How to set up permissions**. It includes `s3:ListBucket`, `s3:PutObject`, `s3:DeleteObject`, and `s3:PutBucketCors`. For Cloudflare R2, the bucket also needs the CORS policy shown there.
     - **Confirm the region** — An incorrect region setting will cause all requests to fail. Match the region in Video Downloader Plus settings to the region shown in your bucket configuration.
   </Accordion>
 </AccordionGroup>
@@ -69,7 +69,7 @@ For detailed screenshots, see the [Pin to Toolbar guide](/extension/pinning).
 If the verification email did not arrive:
 
 1. Check your spam and junk folders — transactional email can be filtered automatically
-2. Go to [vidow.io/email/verify](https://vidow.io/email/verify) and click **Resend verification email**
+2. Sign in, go to [vidow.io/verify-email](https://vidow.io/verify-email), and click **Resend verification email**
 3. If you use a work or school address, ask your IT team whether outbound email from external domains is filtered
 
 ### Forgot password
@@ -93,8 +93,8 @@ If you no longer have your recovery codes either, contact support for manual acc
 
 Free accounts include 3 video downloads per day, at any resolution (up to 4K/8K).
 
-- **The limit resets at midnight** — Wait until the following day and your allocation refreshes automatically.
-- **The limit follows your account, not your device** — Switching browsers or machines will not bypass the cap if you are logged in.
+- **The limit resets at midnight UTC** — Wait until the following day and your allocation refreshes automatically.
+- **The limit counts your account and your device together** — Signing out or switching to another account in the same browser does not reset it.
 - **Remove the cap permanently** — [Professional plans](/billing/plans) include unlimited downloads with no daily limit.
 
 <Tip>If you regularly need more than 3 downloads per day, [Lifetime Access](/billing/lifetime) is a one-time payment that removes the cap and all other Professional restrictions indefinitely.</Tip>
@@ -107,9 +107,9 @@ Free accounts include 3 video downloads per day, at any resolution (up to 4K/8K)
   <Accordion title="Check your connection health">
     Open [vidow.io/cloud-sync](https://vidow.io/cloud-sync) and look at the status indicator on your provider card:
 
-    - **Healthy** (green) — The connection is authorized and working. The stall is likely network-related.
-    - **Broken** (yellow) — Your OAuth token expired. Click **Reconnect** to re-authorize without losing your settings.
-    - **Revoked** (red) — Access was removed from the provider side. You will need to reconnect and re-authorize from scratch.
+    - **Connected** (green) — The connection is authorized and working. The stall is likely network-related.
+    - **Refresh Failed** (red) — Video Downloader Plus could not renew its access. Click **Reconnect** and allow access again.
+    - **Revoked** (red) — Access was removed from the provider side. Click **Reconnect** and allow access again.
   </Accordion>
   <Accordion title="Pause and resume the upload">
     For S3 and R2 multipart uploads, pausing and resuming creates a fresh connection while keeping already-uploaded parts intact. No data is re-uploaded from the beginning.
@@ -118,7 +118,7 @@ Free accounts include 3 video downloads per day, at any resolution (up to 4K/8K)
     A full cloud storage account will silently reject new uploads. Confirm your provider account has enough available space before retrying. Google Drive shares its quota across Drive, Gmail, and Google Photos.
   </Accordion>
   <Accordion title="Retry a failed upload">
-    Failed uploads appear in your upload history on the Cloud Sync page. Click the retry button next to any failed entry to attempt the upload again from where it stopped.
+    Failed uploads appear in your upload history on the Cloud Sync page. The history has no retry button. On the Vidow download page, click **Upload to Cloud** again. If you closed that page, download the video again first.
   </Accordion>
 </AccordionGroup>
 
@@ -128,8 +128,8 @@ Free accounts include 3 video downloads per day, at any resolution (up to 4K/8K)
 
 <AccordionGroup>
   <Accordion title="Card declined">
-    1. Go to [vidow.io/billing](https://vidow.io/billing) and update your payment method
-    2. Retry the payment from your billing dashboard
+    1. Go to [vidow.io/billing](https://vidow.io/billing) and add a new card with **Add payment method**, then choose **Make default** in the menu next to it
+    2. Click **Retry payment** on the billing page
 
     Common reasons for a decline: insufficient funds, an expired card, or automatic fraud protection from your bank. Contact your bank directly if the card should be working.
   </Accordion>
@@ -158,11 +158,13 @@ Video Downloader Plus includes a built-in SPA observer that watches for navigati
 
 ## Report a bug
 
-If you run into a problem that is not covered here, submit a report directly from the extension:
+If you run into a problem that is not covered here, you can report a missing video or a failed download with one click:
 
 1. Click the Video Downloader Plus icon in your toolbar
-2. Find the report option in the popup footer
-3. Describe what happened and submit
+2. If the popup says "No videos found.", click **Report Issue** there
+3. If a download failed, click **Report Issue** on the Vidow download page
+
+The report has no text field. To describe a problem in your own words, contact support.
 
 All submitted reports are reviewed by the team, and we will follow up if more detail is needed.
 
