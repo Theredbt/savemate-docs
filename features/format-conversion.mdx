@@ -13,7 +13,7 @@ Video Downloader Plus can save HLS (m3u8) and DASH (mpd) streams in standard vid
 | Target format | Best for |
 |--------------|----------|
 | **MP4** | Broadest device and browser compatibility — the safe default for most use cases |
-| **MKV** | Archiving with multiple audio tracks, multiple subtitle tracks, and rich metadata |
+| **MKV** | Archiving, and players such as VLC, Plex, or Jellyfin |
 | **MOV** | Editing in Final Cut Pro or working within the Apple ecosystem |
 | **WebM** | Embedding on web pages and open-format workflows |
 
@@ -36,10 +36,10 @@ A stream cannot be saved as an audio file directly. Use the [Audio Extractor](ht
     Click **Download** in the popup. The Vidow download page opens and downloads all segments.
   </Step>
   <Step title="Choose a target format">
-    Once the download is complete, select your desired format under **Output Format**. The conversion runs in your browser.
+    Once the download is complete, select your desired format under **Output Format**.
   </Step>
   <Step title="Save the output file">
-    Click **Save to Computer**. The finished file is saved in the format you selected.
+    Click **Save to Computer**. If the format needs a conversion, it runs in your browser first. Then the file is saved in the format you selected.
   </Step>
 </Steps>
 
@@ -55,12 +55,14 @@ A stream cannot be saved as an audio file directly. Use the [Audio Extractor](ht
 | **Professional editing** | Good | Limited | Excellent (Final Cut) | Limited |
 | **Web embedding** | Good | Not recommended | Not recommended | Excellent |
 
+The table compares the formats in general. A stream saved with Video Downloader Plus holds the video and one audio track, without subtitles.
+
 ### When to use each format
 
 - **MP4** — The right choice for almost everything. Works on every phone, TV, tablet, and browser without configuration.
-- **MKV** — When you want to preserve alternate language tracks, multiple subtitle files, or attach metadata for a media server like Plex or Jellyfin.
+- **MKV** — When you archive videos or play them with VLC or a media server like Plex or Jellyfin.
 - **MOV** — When the file is headed into Final Cut Pro or another Apple editing tool that handles MOV natively.
-- **WebM** — When file size matters and the destination is a browser or Linux environment. Also the format to reach for when you want VP9 or AV1 output.
+- **WebM** — When file size matters and the destination is a browser or Linux environment.
 
 ### Audio format comparison
 

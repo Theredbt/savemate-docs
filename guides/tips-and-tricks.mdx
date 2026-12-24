@@ -35,9 +35,9 @@ The right container format depends entirely on what you plan to do with the file
 | iPhone or iPad | MP4 or MOV |
 | Android phone or tablet | MP4 or WebM |
 | Windows or macOS general playback | MP4 |
-| PC with multiple audio tracks or subtitles | MKV |
+| Archive, VLC, Plex, or Jellyfin | MKV |
 | Web embedding | WebM |
-| Professional video editing (Final Cut, Premiere) | MOV or MKV |
+| Professional video editing (Final Cut, Premiere) | MOV or MP4 |
 
 ### Long video downloads
 
@@ -46,7 +46,7 @@ Very long recordings — two-hour lectures, full-length films, multi-hour live s
 - Check the estimated file size in the popup before starting. A 1080p stream at two hours can easily exceed 3–4 GB.
 - Use a stable wired or Wi-Fi connection. Cellular and shared Wi-Fi connections are more likely to interrupt an HLS segment fetch mid-download.
 - Keep the Video Downloader Plus tab open and active throughout the download. HLS segment downloads run in the context of the browser tab. Closing it stops the process.
-- If an HLS download stalls or errors, use **Retry** on the Vidow download page. It starts the download again from the beginning.
+- If an HLS download is paused, check your connection and click **Resume** on the Vidow download page. It keeps your progress. If the download failed, click **Retry**. It starts the download again from the beginning.
 
 ---
 
@@ -66,7 +66,7 @@ Cloud storage connections can break without obvious warning — OAuth tokens exp
 
 - **Connected** — The connection is active
 - **Refresh Failed** — Authentication has expired or failed. Click **Reconnect** on the Cloud Sync page to restore access.
-- **Revoked** — The provider has cancelled the authorization (for example, you removed Video Downloader Plus's access from your Google account settings). Re-authorize from scratch to reconnect.
+- **Not connected** — There is no working connection, for example because you removed Vidow's access in your Google account. Click **Connect** and allow access again.
 
 ---
 
@@ -74,7 +74,7 @@ Cloud storage connections can break without obvious warning — OAuth tokens exp
 
 ### Pin Video Downloader Plus to your toolbar
 
-By default, Chrome collapses extensions into a puzzle-piece menu. Pin Video Downloader Plus so the badge counter is visible directly in your toolbar at all times. Right-click the extensions icon, find Video Downloader Plus in the list, and select **Pin**. The badge lights up with a count whenever streams are detected — without pinning, you would have to open the menu to notice.
+By default, Chrome collapses extensions into a puzzle-piece menu. Pin Video Downloader Plus so the badge counter is visible directly in your toolbar at all times. Click the **puzzle piece icon**, find Video Downloader Plus in the list, and click the pin icon next to it. The badge lights up with a count whenever streams are detected — without pinning, you would have to open the menu to notice.
 
 ### Block sites that generate noise
 
@@ -102,4 +102,4 @@ If you expect to use Video Downloader Plus for more than a year or two, the [lif
 
 ### Subscription credit when switching to lifetime
 
-If you are currently on a monthly or yearly Professional subscription and decide to switch to lifetime access, Video Downloader Plus applies the remaining value of your current billing period as a credit toward the lifetime purchase price. You do not lose money you have already paid.
+If you are currently on a monthly or yearly Professional subscription and decide to switch to lifetime access, you can get a credit for the unused time. The checkout page shows it as **Subscription credit** before you pay.
