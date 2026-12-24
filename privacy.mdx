@@ -24,9 +24,11 @@ Video Downloader Plus persists state in two Chrome storage areas — `sync` for 
 
 **Extension preferences** (sync storage): theme, badge display mode, blocked sites list, format filters, default download path, minimum file size threshold.
 
-**Address of each open tab** (local storage): the address of the page that is open in each tab, also when no video was found there. It is stored only on your own computer and is removed when you close the tab. Below we list when a page address is sent to our servers.
+**Address of each open tab** (local storage): the address of the page that is open in each tab, also when no video was found there. It is stored only on your own computer and is removed when you close the tab. If you close the whole browser, the addresses of the tabs that were open can stay on your computer. Removing the extension deletes them. Below we list when a page address is sent to our servers.
 
-**Detected video metadata per tab** (local storage): the page URL where a video was found, detected video stream URLs, video title, thumbnail URL, available quality options, and stream type (HLS, DASH, or direct MP4). For a detected stream, it also includes a copy of the request headers your browser sent, including any cookies, so the video can be fetched the same way. These headers stay in your browser and are not sent to our servers. This data is cleared automatically when the tab closes.
+**Detected video metadata per tab** (local storage): the page URL where a video was found, detected video stream URLs, video title, thumbnail URL, available quality options, and stream type (HLS, DASH, or direct MP4). For a detected stream, it also includes a copy of the request headers your browser sent, including any cookies, so the video can be fetched the same way. These headers stay in your browser and are not sent to our servers. This data is cleared automatically when you close the tab. If you close the whole browser, it can stay on your computer. When the extension starts again, it deletes entries that are more than 24 hours old.
+
+**Popup lookups** (local storage): when you open the popup and our server looks for a video at the page address, the extension keeps that address and our server's answer, so it does not have to ask again. An entry is valid for 1 hour, or for 5 minutes when no video was found. The extension deletes expired entries the next time its background process starts. Closing the tab does not remove them.
 
 **Authentication state** (sync storage): a flag indicating whether you are signed in and your subscription status. A unique device identifier, used to associate the extension with your account, is kept in local storage.
 
