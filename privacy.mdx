@@ -13,7 +13,7 @@ The following operations run on your device, except where the table names our se
 | Operation | Where it runs |
 |---|---|
 | Stream detection | Your browser (network interception + DOM scanning). If no HLS stream was found when you open the popup, our server also looks for a video at the page address |
-| Video downloading | Your browser (direct fetch from the source CDN). For some sites, the download goes through our server |
+| Video downloading | Your browser (direct fetch from the source CDN). For some sites, our server first looks up where the video is |
 | Format conversion | Your browser (WebAssembly workers) |
 | Audio extraction | Your browser (WebAssembly workers) |
 | Cloud sync uploads | Direct from your browser to your chosen provider (Google Drive, Dropbox, S3, R2) |
@@ -55,7 +55,7 @@ Video Downloader Plus does contact our servers in specific situations. These are
 ## What Video Downloader Plus does not collect
 
 - **Passwords**: you enter your Video Downloader Plus password on the vidow.io website, and the extension does not read the passwords you type on any site. The request headers it keeps for a detected stream can include cookies, as described above.
-- **General browsing history**: the extension looks for videos on the pages you visit, and this happens on your device. We never collect your browsing history.
+- **General browsing history**: the extension looks for videos on the pages you visit, and this happens on your device. We don't track your general browsing.
 - **Keystrokes, form data, or mouse activity**: no input monitoring of any kind.
 - **Payment information**: all billing is processed by Stripe server-side. The extension has no access to payment data.
 - **Precise location**: the extension does not ask your browser for your location. We only work out an approximate location, such as your country, from your IP address.
