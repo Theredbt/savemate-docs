@@ -29,22 +29,22 @@ Dropbox authorization goes through OAuth 2.0. Video Downloader Plus never handle
     Click **Allow** to proceed.
   </Step>
   <Step title="Connection confirmed">
-    Dropbox redirects you back to Video Downloader Plus. The Dropbox card updates to show a **Connected** status, and you're ready to sync.
+    Dropbox redirects you back to Video Downloader Plus. The Dropbox card updates to show a **Connected** status, and you can send videos there with **Upload to Cloud** on the Vidow download page.
   </Step>
 </Steps>
 
 ## How uploads work
 
-Video Downloader Plus uses the Dropbox upload API with chunked transfers for larger files:
+Video Downloader Plus uses the Dropbox upload API with chunked transfers:
 
-- Files that fit within a single request are sent in one shot
-- Larger files are broken into 8MB chunks and uploaded sequentially
-- Progress is tracked per chunk, so the Cloud Sync page reflects how far along a transfer is
-- Interrupted uploads do not need to restart from zero — Dropbox tracks which chunks were received
+- Every file is sent in 8MB chunks, one after another
+- Progress is tracked per chunk and shown on the Vidow download page
+- If a chunk fails because of a network problem, it is sent again up to three times
+- Keep the Vidow download page open until the upload is finished
 
 ## Storage location
 
-Video Downloader Plus creates a dedicated folder inside your Dropbox. Files saved through Video Downloader Plus go there and sync automatically to any device where you have Dropbox installed. You can access, move, or share them the same way you would with any other Dropbox file.
+Video Downloader Plus creates a dedicated folder inside your Dropbox. Inside it, videos are normally sorted into folders by website, year, and month. They sync automatically to any device where you have Dropbox installed. You can access, move, or share them the same way you would with any other Dropbox file.
 
 ## Managing the connection
 
@@ -52,31 +52,33 @@ Video Downloader Plus creates a dedicated folder inside your Dropbox. Files save
 
 The Cloud Sync page shows the current state of your Dropbox token:
 
-- **Healthy** — The token is valid and uploads are working
-- **Broken** — The token expired or was otherwise invalidated. Click **Reconnect** to re-authorize
-- **Revoked** — You removed Video Downloader Plus's access from Dropbox. Use **Reconnect** to restore it
+- **Connected** — Uploads can be started
+- **Refresh Failed** — Video Downloader Plus could not renew its access. Click **Reconnect** to go through authorization again
+- **Not connected** — There is no active connection. A connection is also switched off after three failed attempts to renew the access. Click **Connect** to authorize again
+
+Reconnecting starts with an empty upload history for this connection and the default folder `Vidow`.
 
 ### Disconnect
 
 To remove the integration from Video Downloader Plus:
 
 1. Go to [vidow.io/cloud-sync](https://vidow.io/cloud-sync)
-2. Click disconnect on the Dropbox card
+2. Click **Configure** on the Dropbox card, then **Disconnect**, and confirm. If the card shows **Reconnect** instead of **Configure**, reconnect first
 
-Your files in Dropbox are not affected — only the Video Downloader Plus connection is removed.
+Your files in Dropbox are not affected — only the Video Downloader Plus connection and its upload history are removed.
 
-To also revoke access from Dropbox's side, go to [dropbox.com/account/connected_apps](https://www.dropbox.com/account/connected_apps) and remove Video Downloader Plus from the list.
+To also revoke access from Dropbox's side, go to [dropbox.com/account/connected_apps](https://www.dropbox.com/account/connected_apps), open the app (it can be listed as **vidow.io**), and click **Disconnect**.
 
 ## Troubleshooting
 
 <AccordionGroup>
   <Accordion title="Upload stuck or very slow">
-    Dropbox imposes API rate limits on third-party apps. If you're syncing many videos in rapid succession, some transfers may pause while Video Downloader Plus waits for the rate limit window to reset. Give it a few minutes, then check the Cloud Sync page to see if the upload resumes on its own.
+    Dropbox imposes API rate limits on third-party apps. If you upload many videos in rapid succession, a transfer may wait for some seconds before Video Downloader Plus tries again. It tries up to three times, then the upload fails. You can follow the progress on the Vidow download page.
   </Accordion>
   <Accordion title="Storage quota exceeded">
     Review your available space at [dropbox.com/account](https://www.dropbox.com/account). Free Dropbox accounts come with 2GB of storage, which can fill up quickly with video files. Upgrade your Dropbox plan or switch to a provider with more capacity.
   </Accordion>
-  <Accordion title="Connection shows as broken">
-    A broken connection usually means Dropbox invalidated the OAuth token — this can happen if you changed your Dropbox password or removed Video Downloader Plus's permissions. Click **Reconnect** on the Cloud Sync page to complete a fresh authorization.
+  <Accordion title="Connection shows Refresh Failed or Not connected">
+    This usually means Dropbox invalidated the OAuth token — this can happen if you changed your Dropbox password or removed Video Downloader Plus's permissions. Click **Reconnect** (or **Connect**) on the Cloud Sync page to complete a fresh authorization.
   </Accordion>
 </AccordionGroup>

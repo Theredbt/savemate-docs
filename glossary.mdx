@@ -20,11 +20,11 @@ description: "A video streaming glossary covering HLS, DASH, codecs, m3u8, trans
   </Accordion>
 
   <Accordion title="MPD (Media Presentation Description)">
-    The XML manifest format used by DASH streams, analogous to the m3u8 file in HLS. An MPD describes every available quality tier, frame rate, audio language, and subtitle track, along with the exact byte ranges or URLs that correspond to each segment. Video Downloader Plus parses MPD files to identify all representations and select the highest-quality stream for download.
+    The XML manifest format used by DASH streams, analogous to the m3u8 file in HLS. An MPD describes every available quality tier, frame rate, audio language, and subtitle track, along with the exact byte ranges or URLs that correspond to each segment. Video Downloader Plus parses MPD files to identify the available qualities, so you can choose the one to download.
   </Accordion>
 
   <Accordion title="Adaptive bitrate streaming">
-    A delivery strategy where video is pre-encoded at several quality levels — for example 360p, 720p, and 1080p — and each level is sliced into identically timed segments. The player monitors real-time throughput and buffer health, then requests segments from whichever quality tier keeps playback smooth. If your bandwidth drops, it steps down; when bandwidth recovers, it steps back up. Both HLS and DASH are built around this principle. Video Downloader Plus downloads the highest available tier by default, giving you the best copy the source offers.
+    A delivery strategy where video is pre-encoded at several quality levels — for example 360p, 720p, and 1080p — and each level is sliced into identically timed segments. The player monitors real-time throughput and buffer health, then requests segments from whichever quality tier keeps playback smooth. If your bandwidth drops, it steps down; when bandwidth recovers, it steps back up. Both HLS and DASH are built around this principle. The Video Downloader Plus popup lists the qualities it finds, mostly each with its own button, and you choose one.
   </Accordion>
 
   <Accordion title="Progressive download">
@@ -32,7 +32,7 @@ description: "A video streaming glossary covering HLS, DASH, codecs, m3u8, trans
   </Accordion>
 
   <Accordion title="Segments">
-    The individual short-duration video chunks — typically two to six seconds each — that adaptive streams are divided into. Each segment is a self-contained, independently decodable unit, which is what makes quality switching possible mid-stream. When Video Downloader Plus downloads an HLS or DASH stream, it fetches every segment in sequence and then joins them into a single continuous output file.
+    The individual short-duration video chunks — typically two to six seconds each — that adaptive streams are divided into. Each segment is a self-contained, independently decodable unit, which is what makes quality switching possible mid-stream. When Video Downloader Plus downloads an HLS or DASH stream, it fetches several segments at the same time and joins them into a single continuous output file.
   </Accordion>
 
   <Accordion title="Manifest">
@@ -96,7 +96,7 @@ description: "A video streaming glossary covering HLS, DASH, codecs, m3u8, trans
   </Accordion>
 
   <Accordion title="Resumable upload">
-    An upload protocol, most commonly associated with Google Drive's API, that maintains a server-side session so an interrupted transfer can continue from its last confirmed byte rather than from the beginning. When Video Downloader Plus starts a Google Drive upload, it opens a resumable session URL. If your network drops or the browser tab is closed and reopened, Video Downloader Plus queries how many bytes were received and picks up exactly where the transfer stopped.
+    An upload protocol, most commonly associated with Google Drive's API, that maintains a server-side session so an interrupted transfer can continue from its last confirmed byte rather than from the beginning. When Video Downloader Plus starts a Google Drive upload, it opens a resumable session URL. If sending a part fails, Video Downloader Plus tries that part again instead of starting the file over. Keep the browser tab open: if you close it during the upload, the upload is lost.
   </Accordion>
 
   <Accordion title="Egress fees">

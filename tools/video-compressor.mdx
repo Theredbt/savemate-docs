@@ -1,12 +1,12 @@
 ---
 title: "Video Compressor — Reduce Video File Size in Your Browser"
 sidebarTitle: "Video Compressor"
-description: "Compress video files directly in your browser with Video Downloader Plus. Reduce file size while preserving quality — no uploads, no server processing."
+description: "Compress video files directly in your browser with Video Downloader Plus. Reduce file size with three quality presets — no uploads, no server processing."
 ---
 
-<Info>The video compressor is a **Professional** feature. [Upgrade your plan](/billing/plans) to access it.</Info>
+<Info>Without **Professional**, you can use the video compressor 3 times in total (not per day), and you need to be signed in. With [Professional](/billing/plans) there is no limit.</Info>
 
-The Video Downloader Plus video compressor reduces video file size directly in your browser. No uploads, no waiting on a server — compression runs locally using WebAssembly.
+The Video Downloader Plus video compressor reduces video file size directly in your browser. No uploads, no waiting on a server — compression runs on your own device.
 
 ## How to compress a video
 
@@ -15,13 +15,13 @@ The Video Downloader Plus video compressor reduces video file size directly in y
     Go to [vidow.io/tools/compress](https://vidow.io/tools/compress).
   </Step>
   <Step title="Upload your video">
-    Click **Upload** or drag a video file onto the page.
+    Click **Choose File** or drag a video file onto the page.
   </Step>
   <Step title="Choose your settings">
-    Select a quality preset or set a target file size. Optionally scale down the resolution.
+    Select a quality preset. Optionally set a lower maximum resolution.
   </Step>
   <Step title="Compress">
-    Click **Compress**. Processing runs entirely in your browser — no data is sent to any server.
+    Click **Compress Video**. Processing runs entirely in your browser — your file is not uploaded to any server.
   </Step>
   <Step title="Download the result">
     When compression finishes, download the compressed file.
@@ -32,20 +32,21 @@ The Video Downloader Plus video compressor reduces video file size directly in y
 
 | | Formats |
 |---|---|
-| **Input** | MP4, WebM, MKV, MOV, AVI |
-| **Output** | MP4, WebM |
+| **Input** | MP4, M4V, WebM, MKV, MOV |
+| **Output** | MP4 |
 
 ## Compression options
 
 | Option | Description |
 |--------|-------------|
-| **Quality preset** | High, Medium, or Low — balances file size against visual quality |
-| **Target file size** | Set a maximum size in MB; Video Downloader Plus selects an appropriate quality level |
-| **Resolution scaling** | Downscale to 1080p, 720p, 480p, or 360p to reduce file size further |
+| **Quality preset** | **Light** (estimated 30–50% smaller), **Medium** (estimated 50–70% smaller), or **Heavy** (estimated 70–85% smaller) — the smaller the file, the more quality is lost |
+| **Max resolution** | Keep **Original**, or scale down to 1080p, 720p, or 480p to reduce file size further |
+
+A file that already has a low bitrate may not get smaller.
 
 ## How it works
 
-Compression runs locally in your browser using a WebAssembly build of FFmpeg. Your video file is never uploaded to any server. Processing speed depends on your device — modern computers handle typical files in under a minute.
+Compression runs locally in your browser with its built-in WebCodecs API. Your video file is never uploaded to any server. Processing speed depends on your device — large files can take several minutes.
 
 ## Related tools
 

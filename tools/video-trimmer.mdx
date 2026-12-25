@@ -4,7 +4,7 @@ sidebarTitle: "Video Trimmer"
 description: "Trim video clips to the exact length you need. Set precise start and end points, preview your selection, and export — all in your browser."
 ---
 
-<Info>The video trimmer is a **Professional** feature. [Upgrade your plan](/billing/plans) to access it.</Info>
+<Info>Without **Professional**, you can use the video trimmer 3 times in total (not per day), and you need to be signed in. With [Professional](/billing/plans) there is no limit.</Info>
 
 The Video Downloader Plus video trimmer lets you cut any video to the exact length you need. Set start and end points, preview the selection, and export — all without leaving your browser.
 
@@ -15,7 +15,7 @@ The Video Downloader Plus video trimmer lets you cut any video to the exact leng
     Go to [vidow.io/tools/trim](https://vidow.io/tools/trim).
   </Step>
   <Step title="Upload your video">
-    Click **Upload** or drag a video file onto the page.
+    Click **Choose File** or drag a video file onto the page.
   </Step>
   <Step title="Set start and end points">
     Use the visual timeline scrubber to set your trim range, or type precise timestamps directly into the start and end fields.
@@ -24,7 +24,7 @@ The Video Downloader Plus video trimmer lets you cut any video to the exact leng
     Play back your trimmed selection to confirm it looks right before exporting.
   </Step>
   <Step title="Export the trimmed file">
-    Click **Export**. The output file is saved to your downloads folder.
+    Click **Trim Video**. When the clip is ready, click **Download** to save it.
   </Step>
 </Steps>
 
@@ -39,13 +39,13 @@ The Video Downloader Plus video trimmer lets you cut any video to the exact leng
 
 | Option | Description |
 |--------|-------------|
-| **Timestamp input** | Type exact start and end times in HH:MM:SS.mmm format |
+| **Timestamp input** | Type start and end times to a tenth of a second, for example `1:05.5` or `1:02:05.5` |
 | **Timeline scrubber** | Drag handles on the visual timeline to set the trim range |
 | **Preview playback** | Play your selection before exporting to verify the result |
 
 ## How it works
 
-Trimming runs locally in your browser using a WebAssembly build of FFmpeg. For compatible video files, the trim is performed without re-encoding, so the process is fast and there is no quality loss. Re-encoding is used when the source format requires it. No data is uploaded to any server.
+Trimming runs locally in your browser. If you move only the end point, the clip is copied without re-encoding, so the process is fast and there is no quality loss. If you move the start point, the clip is re-encoded so that it starts exactly where you set it. This takes longer and can lower the quality slightly. Your file is not uploaded to any server.
 
 ## Related tools
 
@@ -57,6 +57,6 @@ Trimming runs locally in your browser using a WebAssembly build of FFmpeg. For c
     Combine trimmed clips into a single video.
   </Card>
   <Card title="Add Audio" href="/tools/add-audio">
-    Replace or overlay audio on your trimmed clip.
+    Replace the audio of your trimmed clip.
   </Card>
 </CardGroup>

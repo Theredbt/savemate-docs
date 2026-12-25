@@ -1,7 +1,7 @@
 ---
 title: "Stream Detection — Automatically Find HLS, DASH & MP4 Videos"
 sidebarTitle: "Stream Detection"
-description: "Video Downloader Plus is a stream video downloader that identifies HLS, DASH, and 16+ progressive formats as you browse — no manual URL hunting required."
+description: "Video Downloader Plus is a stream video downloader that identifies HLS, DASH, and 14 direct video formats as you browse — no manual URL hunting required."
 ---
 
 Video Downloader Plus watches network traffic in the background while you browse. The moment it identifies a video stream on the page, the extension icon activates and shows you everything it found.
@@ -13,7 +13,7 @@ Video Downloader Plus watches network traffic in the background while you browse
 3. **Visual notification** — Once a match is confirmed, the extension icon turns blue to signal that something is ready to act on.
 4. **User action** — Open the popup to review detected streams by quality tier and decide whether to download, cast, or save them.
 
-Detection runs locally in your browser. For sites where network interception alone isn't sufficient, Video Downloader Plus uses a server-assisted fallback to identify streams.
+Detection runs locally in your browser. When you open the popup and no HLS stream was found, the page address is sent to Vidow so that its server can look for a video.
 
 ## Supported stream types
 
@@ -26,7 +26,7 @@ Detection runs locally in your browser. For sites where network interception alo
 
 ### Progressive video
 
-Video Downloader Plus detects direct video files in 16 container formats:
+Video Downloader Plus detects direct video files in 14 formats:
 
 | Format | Extensions |
 |--------|-----------|
@@ -44,33 +44,31 @@ Video Downloader Plus detects direct video files in 16 container formats:
 
 ### Audio formats
 
-Video Downloader Plus also picks up standalone audio streams: `.mp3`, `.aac`, `.m4a`, `.flac`, `.wav`
+Video Downloader Plus also picks up standalone audio streams: `.mp3`, `.aac`, `.m4a`, `.flac`, `.wav`. These formats are not ticked at first, so the icon does not turn blue for them. Tick them under **Audio** in the extension's settings and click **Apply**.
 
 ### Platform-specific detection
 
 Some platforms wrap their stream URLs inside API responses rather than exposing them as direct network requests. Video Downloader Plus handles these with dedicated interceptors:
 
-- **Vimeo** — Intercepts the player configuration API call to extract both progressive MP4 download URLs and HLS playlists, along with accurate file sizes that aren't available from headers alone.
+- **Vimeo** — Intercepts the player configuration API call to extract both progressive MP4 download URLs and HLS playlists, along with file sizes when Vimeo gives them.
 
 ## Detection indicator
 
 The Video Downloader Plus icon in your toolbar reflects the current state of the page:
 
 - **Default state** — No video streams have been found on the active tab.
-- **Active (blue)** — At least one stream has been detected and is ready to act on.
+- **Active (blue)** — At least one stream has been detected and is ready to act on. On YouTube and on a site you blocked, the icon can also be blue without a video.
 
 Clicking the active icon opens the stream list, organized by quality variant when multiple options exist.
 
 ## Stream metadata
 
-For each detected stream, Video Downloader Plus surfaces the following information:
+For each detected stream, the popup shows the following information:
 
 - **Title** — Pulled from page metadata or stream manifest tags
-- **Thumbnail** — Preview image extracted from Open Graph tags or the page's video element
-- **Quality** — All resolution variants available in the manifest (e.g., 480p, 1080p, 4K)
+- **Format** — The type of the stream or file, such as M3U8 or MP4
+- **Quality** — The resolutions found for the video (e.g., 480p, 1080p, 4K). For some videos only one is shown
 - **File size** — Exact size from `Content-Length` headers for progressive files; estimated from bitrate and duration for HLS/DASH
-- **Duration** — Video length when present in manifest or media metadata
-- **Source URL** — The page the stream was found on
 
 <Tip>
   HLS and DASH file size estimates are calculated from the stream's declared bandwidth and total segment duration. These are close approximations — actual download sizes may vary slightly.
@@ -80,10 +78,10 @@ For each detected stream, Video Downloader Plus surfaces the following informati
 
 | Quality | Resolution | Free | Professional |
 |---------|-----------|------|-------------|
-| Any resolution | SD through 8K (480p–7680p) | 3 per day | Unlimited |
+| Any resolution | SD through 8K | 3 per day | Unlimited |
 | 60fps | Any resolution | 3 per day | Unlimited |
 
-Every resolution — SD, HD, Full HD, QHD, 2K, 4K, 5K, 6K, and 8K — can be downloaded on the Free plan. Free and Professional differ only in the daily download count, not the resolutions you can choose.
+Every resolution — SD, HD, Full HD, QHD, 2K, 4K, 5K, 6K, and 8K — can be downloaded on the Free plan. Free and Professional differ in the daily download count, not the resolutions you can choose. Videos with a **Server Fetch** button need Professional.
 
 <Note>
   Free users can download at any resolution, including 4K and 8K, limited to 3 downloads per day. [Professional](/billing/plans) removes the daily limit.
@@ -93,7 +91,7 @@ Every resolution — SD, HD, Full HD, QHD, 2K, 4K, 5K, 6K, and 8K — can be dow
 
 Open the extension's options page to tune how Video Downloader Plus monitors traffic:
 
-- **Format filtering** — Turn detection on or off for individual video and audio format types
+- **Format filtering** — Choose the video and audio formats for which the icon turns blue and counts. The popup can still list files of the other formats
 - **Minimum file size** — Skip files below a threshold to filter out ads and preview clips (presets: 10KB, 100KB, 1MB, 2MB, or enter a custom value)
 - **Blocked sites** — Specify domains where Video Downloader Plus should not activate, using pattern matching
 
@@ -103,7 +101,7 @@ Open the extension's options page to tune how Video Downloader Plus monitors tra
 
 ## Supported sites
 
-Video Downloader Plus works with any site that delivers video through HLS, DASH, MP4, WebM, or any of the other supported formats. This covers the overwhelming majority of video hosting platforms, media sites, and web apps built on standard streaming infrastructure.
+Video Downloader Plus works with many sites that deliver video through HLS, DASH, MP4, WebM, or any of the other supported formats. YouTube is not supported, and streams protected by DRM cannot be downloaded.
 
 <Warning>
   Video Downloader Plus is intended for personal archiving and fair-use scenarios. Respect the rights of content creators and review the terms of service of any site before downloading.

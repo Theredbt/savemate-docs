@@ -1,7 +1,7 @@
 ---
 title: "Set Up Cloudflare R2 — Zero-Egress Cloud Video Storage"
 sidebarTitle: "Cloudflare R2"
-description: "Connect Cloudflare R2 to Video Downloader Plus for S3-compatible object storage with no egress fees, lower storage costs, and full multipart upload support."
+description: "Connect Cloudflare R2 to Video Downloader Plus for S3-compatible object storage with no egress fees and full multipart upload support."
 ---
 
 Cloudflare R2 is an S3-compatible object storage service that eliminates egress fees entirely. It uses the same API key authentication pattern as AWS S3, so the setup flow is similar — create a bucket, generate a scoped API token, and connect in Video Downloader Plus.
@@ -24,13 +24,13 @@ Cloudflare R2 is an S3-compatible object storage service that eliminates egress 
 ## Step 2: Create an R2 API token
 
 1. In the Cloudflare Dashboard, navigate to **R2 Object Storage**
-2. Click **Manage R2 API Tokens**
-3. Click **Create API token**
+2. On the R2 overview page, under **Account Details**, click **Manage** next to **API Tokens** (some versions of the page say **Manage R2 API Tokens**)
+3. Click **Create Account API token**, or **Create User API token** if the token should belong to you alone. A user token stops working when that user leaves the Cloudflare account
 4. Configure the token:
    - **Token name**: something recognizable, like `Video Downloader Plus Uploader`
    - **Permissions**: Object Read & Write
    - **Bucket access**: scope it to only the bucket you created in Step 1
-5. Click **Create API Token**
+5. Click the button at the end of the page. It has the same name as the one you chose
 6. Copy the **Access Key ID** and **Secret Access Key** that appear
 
 <Warning>Cloudflare displays the Secret Access Key a single time. Copy it to a secure location before closing — there's no way to retrieve it afterward without generating a new token.</Warning>
@@ -43,9 +43,21 @@ R2 exposes an S3-compatible API at an endpoint that includes your Cloudflare Acc
 https://ACCOUNT_ID.r2.cloudflarestorage.com
 ```
 
-Your Account ID appears on the R2 overview page and in the right-hand sidebar of the Cloudflare Dashboard. Substitute it into the URL above to form your endpoint.
+You find your Account ID in the Cloudflare Dashboard, for example on the R2 overview page. Substitute it into the URL above to form your endpoint.
 
-## Step 4: Connect in Video Downloader Plus
+## Step 4: Add the CORS policy
+
+Uploads from your browser work only when the bucket has a CORS policy:
+
+1. Go to [vidow.io/cloud-sync](https://vidow.io/cloud-sync), sign in, and click **Connect** on the Cloudflare R2 card
+2. Open **How to set up permissions** and copy the CORS policy shown there
+3. In the Cloudflare Dashboard, open your bucket and go to the **Settings** tab
+4. Under **CORS Policy**, click **Add CORS policy**
+5. Open the **JSON** tab, paste the policy, and click **Save**
+
+<Warning>This step is required. Without the CORS policy, the connection is saved but uploads fail.</Warning>
+
+## Step 5: Connect in Video Downloader Plus
 
 <Steps>
   <Step title="Open Cloud Sync">
@@ -55,14 +67,15 @@ Your Account ID appears on the R2 overview page and in the right-hand sidebar of
     Find the Cloudflare R2 card and click **Connect** to open the credentials form.
   </Step>
   <Step title="Enter your credentials">
-    Complete all four fields:
+    Complete the fields:
+    - **Bucket Name** — Exactly as it appears in the Cloudflare Dashboard
+    - **R2 Endpoint URL** — Your full R2 endpoint URL including the Account ID
     - **Access Key ID** — The key ID from your R2 API token
     - **Secret Access Key** — The secret from the same token
-    - **Bucket name** — Exactly as it appears in the Cloudflare Dashboard
-    - **Endpoint** — Your full R2 endpoint URL including the Account ID
+    - **Upload Folder (optional)** — The folder in the bucket for your videos
   </Step>
   <Step title="Test and save">
-    Video Downloader Plus tests the connection against your bucket. A successful validation saves the connection and enables cloud sync.
+    Click **Save Configuration**. Video Downloader Plus tests the connection against your bucket. A successful validation saves the connection, but it does not show whether the CORS policy is in place. You can then send videos with **Upload to Cloud** on the Vidow download page.
   </Step>
 </Steps>
 
@@ -70,22 +83,20 @@ Your Account ID appears on the R2 overview page and in the right-hand sidebar of
 
 R2 follows the same S3 multipart upload protocol as AWS S3:
 
-- Files larger than 100MB are divided into 10MB parts (minimum 5MB per part)
+- Every file is divided into 10MB parts
 - Parts upload in parallel for maximum throughput
-- Transfers can be paused and resumed without losing progress
-- Supports files up to 50TB
-- Files under 100MB are sent in a single direct request
+- Transfers can be paused and resumed on the Vidow download page
 
 ## Why choose R2?
 
 | Feature | AWS S3 | Cloudflare R2 |
 |---------|--------|---------------|
-| Storage cost | ~$0.023/GB/month | ~$0.015/GB/month |
-| Egress (download) fees | $0.09/GB | **Free** |
+| Storage cost | billed per GB and month | billed per GB and month |
+| Egress (download) fees | billed per GB after a free amount | **Free** |
 | S3 API compatible | Native | Yes |
 | Best for | AWS ecosystem users | Cost-sensitive storage |
 
-The egress cost difference is the main reason to consider R2. If you regularly download or stream your stored videos, those transfers are free with R2 — with S3, you pay $0.09 per GB out. For heavy video workloads, this adds up quickly.
+The egress cost difference is the main reason to consider R2. If you regularly download or stream your stored videos, those transfers are free with R2, while S3 bills them per GB after a free amount. For heavy video workloads, this adds up quickly. For current prices, see the official price pages of [AWS S3](https://aws.amazon.com/s3/pricing/) and [Cloudflare R2](https://developers.cloudflare.com/r2/pricing/).
 
 ## Troubleshooting
 
@@ -95,6 +106,9 @@ The egress cost difference is the main reason to consider R2. If you regularly d
   </Accordion>
   <Accordion title="Permission denied">
     Your R2 API token must have **Object Read & Write** permissions and be explicitly scoped to the bucket you're connecting. Tokens scoped to a different bucket or with read-only permissions will fail. Create a new token with the correct settings if needed.
+  </Accordion>
+  <Accordion title="Connected, but uploads fail">
+    Check the CORS policy of your bucket (Step 4). The connection test does not find a missing CORS policy. For an existing connection, the policy is also shown on the Cloud Sync page under **Configure**.
   </Accordion>
   <Accordion title="Slow uploads">
     R2 routes traffic through Cloudflare's network, and performance is influenced by the location hint you set when creating the bucket. If uploads are consistently slow, try creating a new bucket with a location hint that matches your geography more closely, then update the connection in Video Downloader Plus.

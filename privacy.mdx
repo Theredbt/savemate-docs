@@ -1,58 +1,64 @@
 ---
 title: "Privacy & Security — Data Collection & Extension Permissions"
 sidebarTitle: "Privacy & Security"
-description: "Video Downloader Plus's full privacy policy for the Chrome extension and web app — what runs locally, what reaches our servers, and how your data stays secure."
+description: "Video Downloader Plus's privacy overview for the Chrome extension and web app — what runs locally, what reaches our servers, and how your data stays secure."
 ---
 
-Video Downloader Plus is built around a simple principle: process as much as possible in your browser, and be transparent about the rest. This page explains exactly what data Video Downloader Plus touches, where it goes, and why.
+Video Downloader Plus is built around a simple principle: process as much as possible in your browser, and be transparent about the rest. This page explains the main points: what data Video Downloader Plus touches, where it goes, and why. The full text is our [Privacy Policy](https://vidow.io/privacy-policy).
 
 ## Processing happens in your browser
 
-The following operations run entirely on your device. No video data, no media files, and no page content are uploaded to Video Downloader Plus's servers for these tasks.
+The following operations run on your device, except where the table names our server.
 
 | Operation | Where it runs |
 |---|---|
-| Stream detection | Your browser (network interception + DOM scanning) |
-| Video downloading | Your browser (direct fetch from the source CDN) |
+| Stream detection | Your browser (network interception + DOM scanning). If no HLS stream was found when you open the popup, our server also looks for a video at the page address |
+| Video downloading | Your browser (direct fetch from the source CDN). For some sites, our server first looks up where the video is |
 | Format conversion | Your browser (WebAssembly workers) |
 | Audio extraction | Your browser (WebAssembly workers) |
 | Cloud sync uploads | Direct from your browser to your chosen provider (Google Drive, Dropbox, S3, R2) |
 
 ## What Video Downloader Plus stores in your browser
 
-Video Downloader Plus persists state in two Chrome storage areas — `sync` for preferences that follow you across devices, and `local` for tab-level data and auth state.
+Video Downloader Plus persists state in two Chrome storage areas — `sync` for preferences and sign-in status, and `local` for tab-level data and your device identifier.
 
 **Extension preferences** (sync storage): theme, badge display mode, blocked sites list, format filters, default download path, minimum file size threshold.
 
-**Detected video metadata per tab** (local storage): the page URL where a video was found, detected video stream URLs, video title, thumbnail URL, available quality options, and stream type (HLS, DASH, or direct MP4). This data is cleared automatically when the tab closes and is also purged after 24 hours regardless of tab state.
+**Address of each open tab** (local storage): the address of the page that is open in each tab, also when no video was found there. It is stored only on your own computer and is removed when you close the tab. If you close the whole browser, the addresses of the tabs that were open can stay on your computer. Removing the extension deletes them. Below we list when a page address is sent to our servers.
 
-**Authentication state** (local storage): a flag indicating whether you are signed in, your subscription status, and a unique device identifier used to associate the extension with your account.
+**Detected video metadata per tab** (local storage): the page URL where a video was found, detected video stream URLs, video title, thumbnail URL, available quality options, and stream type (HLS, DASH, or direct MP4). For a detected stream, it also includes a copy of the request headers your browser sent, including any cookies, so the video can be fetched the same way. These headers stay in your browser and are not sent to our servers. This data is cleared automatically when you close the tab. If you close the whole browser, it can stay on your computer, including the copied request headers. Removing the extension deletes it.
+
+**Popup lookups** (local storage): when you open the popup and our server looks for a video at the page address, the extension keeps that address and our server's answer, so it does not have to ask again. An entry is valid for 1 hour, or for 5 minutes when no video was found. The extension deletes expired entries the next time its background process starts. Closing the tab does not remove them.
+
+**Authentication state** (sync storage): a flag indicating whether you are signed in and your subscription status. A unique device identifier, used to associate the extension with your account, is kept in local storage.
 
 **Daily download allowance cache**: the current state of your daily download count, cached locally to avoid redundant server round-trips.
 
-**Saved video hashes**: a set of content hashes used to keep your extension library in sync with your Video Downloader Plus account, so the UI can accurately reflect which videos you have already saved.
+**Saved videos**: the title, page link, thumbnail link, and an identifier of each video in your library, used to keep your extension library in sync with your Video Downloader Plus account, so the UI can accurately reflect which videos you have already saved.
 
 ## What Video Downloader Plus sends to our servers
 
-Video Downloader Plus does contact our servers in specific, bounded situations. Here is every case, stated plainly:
+Video Downloader Plus does contact our servers in specific situations. These are the main cases; our [Privacy Policy](https://vidow.io/privacy-policy) has the details:
 
-- **Last-resort video detection**: when network interception alone cannot find any video streams on a page, the page URL is sent to a Video Downloader Plus API endpoint that attempts server-side detection. No page content is transmitted — only the URL.
+- **Last-resort video detection**: when you open the popup on a page where no HLS stream was found, the page URL is sent to a Video Downloader Plus API endpoint that attempts server-side detection. This also happens when other videos were found. No page content is transmitted — only the URL.
+- **Streaming downloads and casting**: when you download a streaming video or cast a video, the video address, the page address, the title, and the thumbnail are sent to our servers.
+- **Server Fetch downloads**: the page address, the title, and the thumbnail are sent to our servers, which look up the available formats.
+- **Files you open in the Cast Player**: a file of up to 2 GB is uploaded to our cloud storage as soon as you open it, so your Chromecast can play it, and is deleted within about 3 hours.
 - **Save to library**: when you explicitly click to save a video, the video title, the originating page link, and the thumbnail URL are sent to our servers to create the library entry.
-- **Bug reports**: when you actively submit a bug report through the extension UI, the page URL, your browser name, and error details are sent.
+- **Bug reports**: when you click **Report Issue** in the extension, the page URL, your browser name, and your device identifier are sent. A report from the download page also contains the video address, the video title, and error details.
 - **Download diagnostics**: while a download runs, the download page automatically sends diagnostics such as speed, stream format and errors. When a download fails, it may also send a short code for the kind of network error (for example "blocked by an ad blocker" or "the server's certificate is not valid"). The code never contains an address.
 - **Device association**: a unique identifier is sent on first sign-in to link anonymous usage activity to your account.
 - **Limit checks**: your device identifier is sent to verify remaining downloads and cast sessions under your plan.
-- **Authentication state**: session cookies set by the vidow.io web app are included with API requests to verify your login status. The extension itself never handles credentials — authentication happens entirely through the vidow.io web interface.
-- **Outbound link parameters**: links that open vidow.io from the extension include campaign parameters (source, medium, and context), your browser name, and the extension version. These help us understand how the extension drives visits to the website.
+- **Authentication state**: session cookies set by the vidow.io web app are included with API requests to verify your login status. You enter your password only on the vidow.io website, never in the extension.
+- **Outbound link parameters**: links that open vidow.io from the extension include campaign parameters (source, medium, and context), your browser name, and the extension version. These help us understand how the extension drives visits to the website. The pages that open when you install or remove the extension, or after a major update, also receive your device identifier.
 
 ## What Video Downloader Plus does not collect
 
-- **Passwords or login credentials**: authentication is handled via session cookies set on the vidow.io web app. The extension never intercepts, stores, or transmits login credentials.
-- **General browsing history**: Video Downloader Plus only processes pages where you take an explicit action or where a video stream is detected. Unrelated browsing is never observed.
+- **Passwords**: you enter your Video Downloader Plus password on the vidow.io website, and the extension does not read the passwords you type on any site. The request headers it keeps for a detected stream can include cookies, as described above.
+- **General browsing history**: the extension looks for videos on the pages you visit, and this happens on your device. We don't track your general browsing.
 - **Keystrokes, form data, or mouse activity**: no input monitoring of any kind.
 - **Payment information**: all billing is processed by Stripe server-side. The extension has no access to payment data.
-- **Video content or downloaded files**: media files are downloaded directly to your device and never pass through Video Downloader Plus's infrastructure.
-- **Location data**: no geolocation is requested or inferred.
+- **Precise location**: the extension does not ask your browser for your location. We only work out an approximate location, such as your country, from your IP address.
 - **Personal communications**: no access to email, messages, or any communication channels.
 
 ## Extension permissions
@@ -62,27 +68,27 @@ The following table covers every permission in Video Downloader Plus's manifest 
 | Permission | Purpose |
 |---|---|
 | `tabs` | Associate detected video streams with their originating tab; update the badge icon and stream count per tab; detect tab navigation and closure to clear stale data; open install, uninstall, and download pages |
-| Network monitoring | Watch for video media streams (HLS, DASH, MP4) as pages load and capture the headers needed to replay protected streams accurately; while a Video Downloader Plus download or cast page is open, note in memory, for about a minute, why that page's own requests failed, so the page can record a short error code (never an address) |
+| Network monitoring | Watch for video media streams (HLS, DASH, MP4) as pages load and capture the request headers, including any cookies, that are needed to fetch a stream the same way; while a Video Downloader Plus download or cast page is open, note in memory, for about a minute, why that page's own requests failed, so the page can record a short error code (never an address) |
 | Download rules | Manage reliable file saving and the streaming player's network routing |
-| `storage` | Persist extension state: preferences in sync storage; detected video data, authentication state, and limit cache in local storage |
-| `downloads` *(optional)* | Requested at runtime only when you initiate a download. Triggers the browser's native download dialog with proper file naming. Never requested upfront |
+| `storage` | Persist extension state: preferences and authentication state in sync storage; the address of each open tab, detected video data, device identifier, and limit cache in local storage |
+| `downloads` *(optional)* | Requested only when you switch on **Dedicated Folder** in the extension's settings. Lets the extension save direct video files in the folder you name. Never requested upfront |
 | `all_urls` (host permission) | Monitor network requests for video stream detection across all domains; run content scripts for DOM scanning and thumbnail extraction; fetch HLS/DASH manifests from arbitrary CDN origins |
 
-Video Downloader Plus does not request access to your bookmarks, cookies, or other extensions' data.
+Video Downloader Plus does not request access to your bookmarks or other extensions' data.
 
 ## Cloud storage security
 
 ### OAuth providers (Google Drive, Dropbox)
 
-Video Downloader Plus connects using industry-standard OAuth 2.0. Your Google or Dropbox password is never shared with Video Downloader Plus at any point. The authorization grant is scoped to the minimum permissions needed — upload access to a dedicated folder — and can be revoked at any time from your provider's account settings. Refresh tokens are stored encrypted on Video Downloader Plus's servers and rotated automatically before expiry.
+Video Downloader Plus connects using industry-standard OAuth 2.0. Your Google or Dropbox password is never shared with Video Downloader Plus at any point. The access is limited to the files that Video Downloader Plus creates in your Google Drive, or to its own app folder in your Dropbox. We also receive the basic profile and the e-mail address of your Google account, or the e-mail address of your Dropbox account, so you can see which account is connected. You can revoke the access at any time in your provider's account settings. Refresh tokens are stored encrypted on Video Downloader Plus's servers and are used to renew the access automatically.
 
 ### API key providers (AWS S3, Cloudflare R2)
 
-Your access keys are transmitted over HTTPS and stored encrypted on Video Downloader Plus's servers. We recommend creating a dedicated IAM user with write-only permissions scoped to a single bucket, rather than using root credentials. You can rotate your keys at any time and update them in Video Downloader Plus's settings.
+Your access keys are transmitted over HTTPS and stored encrypted on Video Downloader Plus's servers. We recommend creating a dedicated IAM user for a single bucket, with the permissions shown in the connection window, rather than using root credentials. You can rotate your keys at any time and update them in Video Downloader Plus's settings.
 
 ## Payment security
 
-All payment processing is handled by [Stripe](https://stripe.com), a PCI DSS Level 1 certified payment processor. Video Downloader Plus never receives, stores, or processes your card number. Payment details are entered directly into Stripe's hosted payment forms, and payment processing communicates the outcome back to Video Downloader Plus without card data ever leaving Stripe's infrastructure.
+All payment processing is handled by [Stripe](https://stripe.com), a PCI DSS Level 1 certified payment processor. Video Downloader Plus never receives, stores, or processes your full card number: you enter it in Stripe's payment form. We keep the brand and type of the card, its last four digits, and its expiry date, together with your billing records.
 
 ## Extension verification
 
@@ -90,11 +96,13 @@ Video Downloader Plus is published on the Chrome Web Store and passes Google's r
 
 ## Account deletion
 
-You can permanently delete your account at any time from [vidow.io/settings/security](https://vidow.io/settings/security). Deletion immediately and irreversibly:
+You can permanently delete your account at any time from [vidow.io/settings/profile](https://vidow.io/settings/profile). Deletion immediately and irreversibly:
 
-- Removes all personal data from Video Downloader Plus's servers
+- Deletes your account and the data linked to it
 - Erases your saved video library
 - Cancels any active subscription
+
+Some records and files, such as billing records and stored thumbnails, are kept, as our [Privacy Policy](https://vidow.io/privacy-policy) explains.
 
 <Warning>Account deletion cannot be undone. Export or note any data you want to keep before proceeding.</Warning>
 

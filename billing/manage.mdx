@@ -1,19 +1,19 @@
 ---
 title: "Manage Subscription — Billing Dashboard"
 sidebarTitle: "Manage Subscription"
-description: "Control your Video Downloader Plus plan, update payment methods, download invoices, and apply discounts from the billing dashboard at vidow.io/billing."
+description: "Control your Video Downloader Plus plan, update payment methods, cancel or resume, and download invoices from the billing dashboard at vidow.io/billing."
 ---
 
-Everything subscription-related lives in one place: [vidow.io/billing](https://vidow.io/billing). You do not need to contact support to change your plan, swap a card, or grab a past invoice.
+Everything subscription-related lives in one place: [vidow.io/billing](https://vidow.io/billing). You do not need to contact support to change your plan, swap a card, or grab a recent invoice.
 
 ## Billing dashboard
 
 When you open the billing page, you will see:
 
-- **Current plan** — the plan name and its current status (Active, On Grace Period, Past Due)
-- **Next billing date** — the exact date your subscription renews and charges your card
-- **Payment methods** — saved cards with a clear indicator of which one is set as default
-- **Invoices** — a full record of every charge with PDF download links
+- **Current plan** — the plan name and its current status (Free Trial, Active, Pending, Grace period, Past due)
+- **Next payment** — the date your subscription renews and charges your card. During a free trial you see **Trial ends** instead
+- **Payment methods** — on their own tab: saved cards with a clear indicator of which one is set as default
+- **Invoices** — your most recent invoices with PDF download links
 
 ## Change your plan
 
@@ -21,54 +21,54 @@ When you open the billing page, you will see:
 
 <Steps>
   <Step title="Open the billing dashboard">
-    Go to [vidow.io/billing](https://vidow.io/billing) and click **Upgrade**.
+    Go to [vidow.io/billing](https://vidow.io/billing) and find **Plans**.
   </Step>
   <Step title="Pick a billing interval">
-    Choose Monthly, Yearly, or Lifetime. Current pricing for each option is shown inline.
+    Choose **Monthly**, **Annual**, or Lifetime and click **Choose plan**. If a free trial is offered to you, the button names the trial instead. Current pricing for each option is shown inline.
   </Step>
   <Step title="Enter payment details">
-    Complete checkout through the Stripe payment form. Your upgrade is active the moment the charge goes through.
+    Complete checkout through the Stripe payment form. With a free trial, Professional starts without a charge, and you are charged when the trial ends unless you cancel before. Without a trial, you are charged now, and your upgrade is normally active within a minute.
   </Step>
 </Steps>
 
 ### Switch between monthly and yearly
 
-To move between billing intervals, open your billing dashboard and select the new interval. The change applies at the start of your next billing period. Any balance from the current period is credited proportionally so you are not charged for time you have already paid for.
+To move between billing intervals, open your billing dashboard, choose **Monthly** or **Annual** under **Plans**, and click **Switch plan**. The change takes effect right away and is billed at once. During a free trial, switching costs nothing: your trial goes on, and the new plan is charged when the trial ends. Time you have already paid for is credited. If a payment is overdue, a new billing period starts at once, without this credit. If you accepted a special offer when you wanted to cancel, it ends when you switch plans.
 
 ### Cancel your subscription
 
-To cancel, open the billing dashboard and click **Cancel subscription**. Cancellation does not cut off access immediately — your Professional features stay active through the end of the period you paid for. After that date, the account moves to the free plan automatically.
+To cancel, open the billing dashboard, click **Cancel subscription**, and go through the steps until you click **Confirm Cancellation**. During a free trial, the button is called **Cancel trial**, also at the last step. Cancellation does not cut off access immediately — your Professional features stay active through the end of the period you paid for. After that date, the account moves to the free plan automatically. The subscription ends at once if you cancel while a payment is overdue, or just after your renewal date while the new payment has not started yet. In the second case you are not charged.
 
 <Tip>
-  Changed your mind before the period ends? You can resume a cancelled subscription from the billing dashboard at any point before the expiry date. Your access continues without interruption and no new billing cycle starts until the original one would have.
+  Changed your mind before the period ends? You can resume a cancelled subscription from the billing dashboard at any point before the expiry date, as long as a payment method is saved. Your access continues without interruption and no new billing cycle starts until the original one would have.
 </Tip>
 
 ## Payment methods
 
 ### Add a card
 
-Open the billing dashboard and click **Add payment method**. The Stripe secure form handles card entry — Video Downloader Plus never sees or stores raw card numbers. Once added, the card is saved and available for future charges.
+Open the billing dashboard, go to the **Payment Methods** tab, and click **Add payment method**. The Stripe secure form handles card entry — Video Downloader Plus never sees or stores raw card numbers. Once added, the card is saved and available for future charges.
 
 ### Set a default card
 
-If you have more than one card on file, click the card you want to use going forward. All upcoming subscription renewals and charges will route to the default card.
+If you have more than one card on file, open the menu next to the card you want to use and click **Make default**. To pay your subscription with a new card, add the new card and make it the default. The next payment then uses the new card, and you can remove the old one.
 
 ### Remove a card
 
-Any card that is not currently set as the default can be removed. Click the remove button next to it. You cannot remove the active default card while a subscription is running — set a different card as default first.
+Any card that is not currently set as the default can be removed. Open the menu next to it and click **Remove**. You cannot remove the active default card while a subscription is running — set a different card as default first.
 
 ## Invoices
 
-Every charge generates an invoice in your billing dashboard. Each entry shows:
+Your recent invoices are listed in your billing dashboard. Each entry shows:
 
-- Invoice number and issue date
-- Plan name and the billing period it covers
-- Total amount charged
-- Payment method used for that charge
-- A link to download the PDF receipt
+- Invoice ID and date
+- Amount
+- Plan name
+- Status
+- A menu with **Download PDF**
 
-Invoices are available immediately after each successful charge and are kept indefinitely in your account.
+The list shows your 10 most recent paid invoices. If you need an older one, contact support.
 
 ## Coupons and discounts
 
-Coupon codes can be applied in two ways: during checkout before you confirm the first charge, or from the billing dashboard under **Apply coupon** after you are already subscribed. Once a coupon is active, the discount is shown on your plan summary so you always know the adjusted amount before it charges.
+Enter a coupon code before you pay: on the checkout page, type it in the **Coupon code** field and click **Apply**. Without a running subscription or trial, you can also enter it on the [Pricing page](https://vidow.io/pricing) under **Apply a promo code**. The billing dashboard has no field for a code.

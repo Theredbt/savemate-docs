@@ -1,25 +1,25 @@
 ---
-title: "Cast Player — Stream Videos to Chromecast & AirPlay"
+title: "Cast Player — Play Your Own Videos on Chromecast"
 sidebarTitle: "Cast Player"
-description: "Cast any detected video stream to your TV. Works with Chromecast and AirPlay devices directly from your browser."
+description: "Open a video file or paste a video link, play it in your browser, and cast it to your TV with Chromecast."
 ---
 
-The Video Downloader Plus cast player lets you send any detected video stream to a Chromecast or AirPlay device on your network. Detect a video with the Video Downloader Plus extension, click Cast, and it plays on your TV.
+The Video Downloader Plus cast player plays a video file from your computer, or a video link, and casts it to a Google Cast device on your network. To cast a video that the extension found on a page, see [Chromecast](/features/chromecast).
 
 ## How to cast a video
 
 <Steps>
-  <Step title="Detect a video with the Video Downloader Plus extension">
-    Navigate to a page with video content. The Video Downloader Plus icon lights up when a stream is detected. Install the extension from the [Chrome Web Store](https://chromewebstore.google.com/detail/hkdmdpdhfaamhgaojpelccmeehpfljgf) if you haven't already.
+  <Step title="Open the tool">
+    Go to [vidow.io/tools/cast-player](https://vidow.io/tools/cast-player) and sign in.
   </Step>
-  <Step title="Click Cast">
-    Open the Video Downloader Plus extension popup and click **Cast** on the detected stream.
+  <Step title="Open a video">
+    Choose **Local File** and drop or browse for a video file. Or choose **From URL**, paste a direct link to a video (MP4, WebM, HLS `.m3u8`, or DASH `.mpd`), and click **Load**. A local file of up to 2 GB is uploaded first; the player appears when the upload is finished. A larger file is not uploaded: it plays on the page, but cannot be cast.
   </Step>
   <Step title="Select your device">
-    The cast player opens and shows Chromecast and AirPlay devices on your local network. Select the device you want to cast to.
+    Click the cast icon in the player controls and select the device you want to cast to.
   </Step>
   <Step title="Video plays on TV">
-    The stream begins playing on your selected device. Use the cast player controls to manage playback from your browser.
+    The video begins playing on your selected device. Use the player controls to manage playback from your browser.
   </Step>
 </Steps>
 
@@ -27,24 +27,21 @@ The Video Downloader Plus cast player lets you send any detected video stream to
 
 | Feature | Details |
 |---------|---------|
-| **Device discovery** | Finds Chromecast and AirPlay devices on your local network |
-| **Quality selection** | Choose from available quality levels for the stream |
+| **Device discovery** | Finds Google Cast devices on your local network. AirPlay devices such as an Apple TV are not found |
+| **File formats** | MP4, WebM, MKV, MOV, and OGG. Which files play depends on your browser and your cast device |
 | **Playback controls** | Play, pause, seek, and volume — controlled from your browser |
-| **Thumbnail preview** | See a preview of the stream before and during casting |
-| **Session tracking** | Each session gets a unique identifier; sessions expire after 2 hours of inactivity |
+| **Temporary upload** | A file of up to 2 GB that you open is uploaded to temporary storage so that your cast device can play it. It is deleted within about 3 hours |
+| **File size** | Files over 2 GB can be played on the page, but not cast |
 
 ## Availability
 
-The cast player is available on both Free and Professional plans. No account is required — anonymous users can cast too.
-
-Free users may have session limits depending on current plan thresholds. Professional users have no session restrictions.
+You need to be signed in to use the cast player. Without **Professional**, you can use it 3 times in total (not per day). With [Professional](/billing/plans) there is no limit.
 
 ## Requirements
 
-- A Chromecast, Chromecast with Google TV, or AirPlay-compatible device
+- A Chromecast, an Android TV or Google TV, or a TV with Chromecast built in
 - The cast device must be on the same Wi-Fi network as your computer
-- A Chromium-based browser (Chrome, Edge, or Brave)
-- The [Video Downloader Plus browser extension](https://chromewebstore.google.com/detail/hkdmdpdhfaamhgaojpelccmeehpfljgf) for stream detection
+- Google Chrome. Casting has not been tested in Microsoft Edge
 
 ## Related tools
 
@@ -52,7 +49,7 @@ Free users may have session limits depending on current plan thresholds. Profess
   <Card title="HLS Player" href="/tools/hls-player">
     Play m3u8 streams directly in your browser without casting.
   </Card>
-  <Card title="Chromecast & AirPlay" href="/features/chromecast">
-    Learn more about how casting works in Video Downloader Plus.
+  <Card title="Chromecast" href="/features/chromecast">
+    Cast a video that the extension found on a page.
   </Card>
 </CardGroup>
