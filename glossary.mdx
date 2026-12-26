@@ -44,7 +44,7 @@ description: "A video streaming glossary covering HLS, DASH, codecs, m3u8, trans
   </Accordion>
 
   <Accordion title="Transmuxing">
-    Changing a video's container format without touching the encoded content inside. During transmuxing, the raw compressed frames are extracted from one wrapper and repacked into another — for instance, moving MPEG-TS data from HLS segments into an MP4 container. Because no decoding or re-encoding takes place, transmuxing is fast and causes zero quality loss. Video Downloader Plus transmuxes HLS segment data into standard containers during download, giving you a universally compatible file without degrading the original encoding.
+    Changing a video's container format without touching the encoded content inside. During transmuxing, the raw compressed frames are extracted from one wrapper and repacked into another — for instance, moving MPEG-TS data from HLS segments into an MP4 container. Because no decoding or re-encoding takes place, transmuxing is fast and causes zero quality loss. Video Downloader Plus transmuxes HLS segment data into an MP4 container during download, giving you a universally compatible file without degrading the original encoding.
   </Accordion>
 
   <Accordion title="Container format">
@@ -80,7 +80,7 @@ description: "A video streaming glossary covering HLS, DASH, codecs, m3u8, trans
   </Accordion>
 
   <Accordion title="MPEG-TS (.ts)">
-    MPEG Transport Stream is the low-level container that HLS uses for its individual segments. It was originally designed for broadcast television, where robustness against packet loss mattered more than file efficiency. Raw HLS downloads produce .ts files. While many media players can handle .ts files directly, Video Downloader Plus converts them to MP4 or another standard container during download to maximise compatibility.
+    MPEG Transport Stream is the low-level container that HLS uses for its individual segments. It was originally designed for broadcast television, where robustness against packet loss mattered more than file efficiency. Raw HLS downloads produce .ts files. While many media players can handle .ts files directly, Video Downloader Plus converts them to MP4 during download to maximise compatibility. Once the download is complete, you can save the video as MOV, MKV, or WebM instead, which needs Professional.
   </Accordion>
 </AccordionGroup>
 

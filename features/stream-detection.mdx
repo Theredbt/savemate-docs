@@ -65,7 +65,7 @@ Clicking the active icon opens the stream list, organized by quality variant whe
 
 For each detected stream, the popup shows the following information:
 
-- **Title** — Pulled from page metadata or stream manifest tags
+- **Title** — The title of the browser tab. For a Vimeo video, the title comes from Vimeo
 - **Format** — The type of the stream or file, such as M3U8 or MP4
 - **Quality** — The resolutions found for the video (e.g., 480p, 1080p, 4K). For some videos only one is shown
 - **File size** — Exact size from `Content-Length` headers for progressive files; estimated from bitrate and duration for HLS/DASH
@@ -78,13 +78,13 @@ For each detected stream, the popup shows the following information:
 
 | Quality | Resolution | Free | Professional |
 |---------|-----------|------|-------------|
-| Any resolution | SD through 8K | 3 per day | Unlimited |
-| 60fps | Any resolution | 3 per day | Unlimited |
+| Any resolution | SD through 8K | 3 streaming videos per day | Unlimited |
+| 60fps | Any resolution | 3 streaming videos per day | Unlimited |
 
-Every resolution — SD, HD, Full HD, QHD, 2K, 4K, 5K, 6K, and 8K — can be downloaded on the Free plan. Free and Professional differ in the daily download count, not the resolutions you can choose. Videos with a **Server Fetch** button need Professional.
+Every resolution — SD, HD, Full HD, QHD, 2K, 4K, 5K, 6K, and 8K — can be downloaded on the Free plan. Free and Professional differ in the daily download count, not the resolutions you can choose. Videos with a **Server Fetch** button need Professional. If the popup also shows **Download** for the same video, that button works without Professional. On some sites, though, it saves only a short piece of the video: see [Choose an entry that shows a quality](/guides/tips-and-tricks#choose-an-entry-that-shows-a-quality).
 
 <Note>
-  Free users can download at any resolution, including 4K and 8K, limited to 3 downloads per day. [Professional](/billing/plans) removes the daily limit.
+  Free users can download at any resolution, including 4K and 8K, limited to 3 streaming videos per day. Direct video files, which your browser saves itself, do not count. [Professional](/billing/plans) removes the daily limit.
 </Note>
 
 ## Detection settings

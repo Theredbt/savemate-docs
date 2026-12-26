@@ -53,7 +53,14 @@ Uploads from your browser work only when the bucket has a CORS policy:
 2. Open **How to set up permissions** and copy the CORS policy shown there
 3. In the Cloudflare Dashboard, open your bucket and go to the **Settings** tab
 4. Under **CORS Policy**, click **Add CORS policy**
-5. Open the **JSON** tab, paste the policy, and click **Save**
+5. Open the **JSON** tab and paste the policy
+6. Change `AllowedOrigins` so that it lists both addresses, then click **Save**:
+
+```json
+"AllowedOrigins": ["https://vidow.io", "https://app.vidow.io"],
+```
+
+The Vidow download page opens at one of these two addresses, depending on the version of your extension. Your bucket refuses uploads from an address that is not in the list.
 
 <Warning>This step is required. Without the CORS policy, the connection is saved but uploads fail.</Warning>
 
@@ -108,7 +115,7 @@ The egress cost difference is the main reason to consider R2. If you regularly d
     Your R2 API token must have **Object Read & Write** permissions and be explicitly scoped to the bucket you're connecting. Tokens scoped to a different bucket or with read-only permissions will fail. Create a new token with the correct settings if needed.
   </Accordion>
   <Accordion title="Connected, but uploads fail">
-    Check the CORS policy of your bucket (Step 4). The connection test does not find a missing CORS policy. For an existing connection, the policy is also shown on the Cloud Sync page under **Configure**.
+    Check the CORS policy of your bucket (Step 4). Its `AllowedOrigins` must list both `https://vidow.io` and `https://app.vidow.io`. The connection test does not find a missing CORS policy. For an existing connection, the policy is also shown on the Cloud Sync page under **Configure**. It names one address only, so add the second one.
   </Accordion>
   <Accordion title="Slow uploads">
     R2 routes traffic through Cloudflare's network, and performance is influenced by the location hint you set when creating the bucket. If uploads are consistently slow, try creating a new bucket with a location hint that matches your geography more closely, then update the connection in Video Downloader Plus.

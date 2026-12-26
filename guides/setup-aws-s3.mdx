@@ -93,7 +93,18 @@ Replace `YOUR-BUCKET-NAME` in both lines with the name of the bucket you created
     - **Upload Folder (optional)** — The folder in the bucket for your videos
   </Step>
   <Step title="Test and save">
-    Click **Save Configuration**. Video Downloader Plus checks your bucket and sets its CORS rules. If your bucket already has CORS rules, they are replaced. If the credentials are correct and the permissions are in place, the connection is saved. You can then send videos with **Upload to Cloud** on the Vidow download page.
+    Click **Save Configuration**. Video Downloader Plus checks your bucket and sets its CORS rules. If your bucket already has CORS rules, they are replaced. If the credentials are correct and the permissions are in place, the connection is saved.
+  </Step>
+  <Step title="Add both addresses to the CORS rule">
+    Open the bucket in the S3 Console, go to the **Permissions** tab, find **Cross-origin resource sharing (CORS)**, and click **Edit**. Change `AllowedOrigins` so that it lists both addresses, then click **Save changes**:
+
+    ```json
+    "AllowedOrigins": ["https://vidow.io", "https://app.vidow.io"],
+    ```
+
+    The Vidow download page opens at one of these two addresses, depending on the version of your extension. Your bucket refuses uploads from an address that is not in the list.
+
+    You can then send videos with **Upload to Cloud** on the Vidow download page.
   </Step>
 </Steps>
 
@@ -114,6 +125,7 @@ When you need to replace your IAM access keys:
 1. Create a new key pair in the IAM Console
 2. Go to [vidow.io/cloud-sync](https://vidow.io/cloud-sync) and click **Configure** on the S3 card
 3. Replace the old credentials with the new ones and click **Save Changes**
+4. Video Downloader Plus sets the CORS rules again. Add both addresses to the CORS rule again, as in the last part of Step 4
 
 ### Disconnect
 
@@ -129,7 +141,7 @@ Click **Configure** on the S3 card, then **Disconnect**, to remove the connectio
     S3 bucket names are globally unique, but each bucket is tied to a specific region. The region you enter in Video Downloader Plus must match the region where the bucket was created. Check the bucket details in the S3 Console if you're unsure.
   </Accordion>
   <Accordion title="Connected, but uploads fail">
-    Uploads from your browser need the CORS rules that Video Downloader Plus sets on your bucket when you connect. If these rules were changed or removed later, click **Configure** on the S3 card, enter your **Access Key ID** again, and click **Save Changes**. The rules are then set again. To see or change them yourself, open the bucket in the S3 Console, go to the **Permissions** tab, find **Cross-origin resource sharing (CORS)**, click **Edit**, and then **Save changes**.
+    Uploads from your browser need the CORS rules that Video Downloader Plus sets on your bucket when you connect. First check that `AllowedOrigins` lists both `https://vidow.io` and `https://app.vidow.io`, as in the last part of Step 4. If these rules were changed or removed later, click **Configure** on the S3 card, enter your **Access Key ID** again, and click **Save Changes**. The rules are then set again, and you need to add both addresses again. To see or change them yourself, open the bucket in the S3 Console, go to the **Permissions** tab, find **Cross-origin resource sharing (CORS)**, click **Edit**, and then **Save changes**.
   </Accordion>
   <Accordion title="Upload timeout">
     On slower or unstable connections, large file transfers can stall. Try pausing and resuming the upload on the Vidow download page — this resets the active connection without losing progress. Also check whether your bucket has any lifecycle rules or policies that might be terminating in-progress multipart uploads.

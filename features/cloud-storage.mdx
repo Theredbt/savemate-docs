@@ -30,7 +30,7 @@ Once you connect a cloud storage provider, you can send a downloaded streaming v
     For **Google Drive** and **Dropbox**, you'll be redirected through an OAuth flow to grant Video Downloader Plus access to your storage. For **AWS S3** and **Cloudflare R2**, enter your Access Key ID and Secret Access Key — Video Downloader Plus stores these credentials encrypted.
   </Step>
   <Step title="Upload a video">
-    For Cloudflare R2, first add the CORS policy from the [R2 guide](/guides/setup-cloudflare-r2); without it, uploads fail. When a streaming download is complete, click **Upload to Cloud** on the Vidow download page, choose the provider, and click **Upload**. Keep the tab open until the upload is finished.
+    For Cloudflare R2, first add the CORS policy from the [R2 guide](/guides/setup-cloudflare-r2); without it, uploads fail. For AWS S3, first add both Vidow addresses to the CORS rule, as the [S3 guide](/guides/setup-aws-s3) shows; without them, uploads can fail. When a streaming download is complete, click **Upload to Cloud** on the Vidow download page, choose the provider, and click **Upload**. Keep the tab open until the upload is finished.
   </Step>
 </Steps>
 
@@ -63,6 +63,6 @@ The Cloud Sync page keeps a log of every upload attempt, so you always know what
 
 On the Cloud Sync page you can:
 
-- **Update credentials** — Click **Reconnect** when Google Drive or Dropbox needs a new sign-in, or **Configure** to replace API keys that have been rotated. After **Reconnect**, the upload history of this connection starts empty and uploads go to the default folder `Vidow` again
+- **Update credentials** — Click **Reconnect** when Google Drive or Dropbox needs a new sign-in, or **Configure** to replace API keys that have been rotated. After you replace AWS S3 keys, add both Vidow addresses to the CORS rule again, as the [S3 guide](/guides/setup-aws-s3#rotate-credentials) shows. After **Reconnect**, the upload history of this connection starts empty and uploads go to the default folder `Vidow` again
 - **Disconnect a provider** — Click **Configure**, then **Disconnect**, and confirm. This removes the connection and its upload history from Video Downloader Plus. Your files stay in your storage. To also end the access at Google, go to [myaccount.google.com/linkedapps](https://myaccount.google.com/linkedapps), find the app (it can be listed as **Vidow** or as **Video Downloader Plus**), and click **See details**, then **Remove access**, then **Confirm**. At Dropbox, go to [dropbox.com/account/connected_apps](https://www.dropbox.com/account/connected_apps), open the app (it can be listed as **vidow.io**), and click **Disconnect**
 - **Request a new provider** — Submit a request to add support for a cloud storage service not currently listed
