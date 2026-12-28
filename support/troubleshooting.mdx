@@ -27,6 +27,7 @@ description: "Step-by-step fixes for the most common Video Downloader Plus probl
 
 **A download starts but stops early, or the output file is corrupted.**
 
+- **The file is only a few seconds long** — You probably saved only a piece of the video. Open the popup again and choose the right entry: see [Choose an entry that shows a quality](/guides/tips-and-tricks#choose-an-entry-that-shows-a-quality).
 - **Check your connection** — HLS downloads fetch many small segments. A dropped connection can interrupt this process.
 - **Switch to a lower quality** — Smaller files place less strain on slow or unstable connections and are more likely to complete in one pass.
 - **Retry the download** — If the download is paused, click **Resume** on the Vidow download page to go on from where it stopped. If it failed, click **Retry** there, which starts the download again.
@@ -57,7 +58,7 @@ For detailed screenshots, see the [Pin to Toolbar guide](/extension/pinning).
   </Accordion>
   <Accordion title="AWS S3 / Cloudflare R2">
     - **Verify your credentials** — Confirm that the Access Key ID and Secret Access Key entered in Video Downloader Plus settings are current and correct.
-    - **Check bucket permissions** — For AWS S3, use the policy shown in the connection window under **How to set up permissions**. It includes `s3:ListBucket`, `s3:PutObject`, `s3:DeleteObject`, and `s3:PutBucketCors`. For Cloudflare R2, the bucket also needs the CORS policy shown there.
+    - **Check bucket permissions** — For AWS S3, use the policy shown in the connection window under **How to set up permissions**. It includes `s3:ListBucket`, `s3:PutObject`, `s3:DeleteObject`, and `s3:PutBucketCors`. For Cloudflare R2, the bucket also needs the CORS policy shown there. For both, the CORS rule must list `https://vidow.io` and `https://app.vidow.io`: see the setup guide for [AWS S3](/guides/setup-aws-s3) or [Cloudflare R2](/guides/setup-cloudflare-r2).
     - **Confirm the region (AWS S3)** — An incorrect region setting will cause all requests to fail. Match the region in Video Downloader Plus settings to the region shown in your bucket configuration. For Cloudflare R2, check the **R2 Endpoint URL** instead.
   </Accordion>
 </AccordionGroup>
@@ -85,13 +86,13 @@ If you have lost access to your authenticator app:
 1. Use one of the recovery codes you saved when you set up 2FA to log in
 2. Once inside your account, disable 2FA and re-enable it with a working device
 
-If you no longer have your recovery codes either, contact support for manual account recovery.
+If you no longer have your recovery codes either, contact support. We cannot promise that we can open the account again, so keep your recovery codes in a safe place.
 
 ## Download limit reached
 
 **Video Downloader Plus shows a message saying you have hit your daily limit.**
 
-Free accounts include 3 video downloads per day, at any resolution (up to 4K/8K).
+Free accounts include 3 streaming videos per day, at any resolution (up to 4K/8K). Direct video files, which your browser saves itself, do not count.
 
 - **The limit resets at midnight UTC** — Wait until the following day and your allocation refreshes automatically.
 - **The limit counts your account and your device together** — Signing out or switching to another account in the same browser does not reset it.

@@ -10,8 +10,8 @@ Video Downloader Plus ships a purpose-built Vimeo detector that goes beyond gene
 
 When a Vimeo player loads, it fetches a JSON configuration object that describes every available format, quality level, and CDN URL for that video. Video Downloader Plus captures this configuration before the player processes it, which means:
 
-1. **Progressive MP4 and HLS are both surfaced** — Vimeo serves direct file downloads alongside adaptive streams. Video Downloader Plus presents both, so you can choose the simpler option when it fits your needs.
-2. **File sizes for MP4 files** — Progressive MP4 entries can carry their byte count in the config. When Vimeo gives no size, the extension looks it up later, so it can be missing at first.
+1. **Entries with a quality are the whole video** — The configuration names the HLS streams and, if Vimeo offers them, whole MP4 files. In the popup, each of these entries shows its quality.
+2. **File sizes for MP4 files** — For whole MP4 files, the config can carry the byte count. When Vimeo gives no size, the extension looks it up later, so it can be missing at first.
 3. **All quality renditions are listed** — Vimeo's player UI sometimes hides certain quality options to avoid overwhelming viewers. Video Downloader Plus shows every rendition the API provides, including ones the player never exposes.
 4. **Detection happens on first load** — You do not need to interact with Video Downloader Plus's popup first. As soon as the player config is intercepted, the extension badge activates.
 
@@ -27,16 +27,13 @@ When a Vimeo player loads, it fetches a JSON configuration object that describes
   <Step title="Click the Video Downloader Plus icon">
     The toolbar icon will show a badge once the video is detected. Open the popup to see your download options organized by format type and quality.
   </Step>
-  <Step title="Select your preferred format">
-    Two categories of options typically appear:
+  <Step title="Choose an entry that shows a quality">
+    Choose an entry that shows a quality, such as 720p or 1080p. It is the whole video.
 
-    - **Progressive MP4** — A direct file hosted on Vimeo's CDN. No segment assembly needed. Download speed depends on your connection and Vimeo's CDN. The file size can be missing at first.
-    - **HLS stream** — The adaptive playlist covering the same quality range. Useful when a progressive option is unavailable at the quality you need.
-
-    When both formats are available at the same quality, progressive MP4 is generally faster to download since Video Downloader Plus retrieves a single file rather than hundreds of segments.
+    The popup can also list many **MP4** entries without a quality. On Vimeo, these are only pieces of a few seconds, so do not use them. If no entry shows a quality, refresh the page, press play, and open the popup again.
   </Step>
   <Step title="Download">
-    Click **Download** on your chosen format. A progressive MP4 is saved by your browser. An HLS stream opens the Vidow download page: keep it open until the download is finished, then click **Save to Computer**.
+    Click **Download** on this entry. An MP4 file is saved by your browser. An HLS stream opens the Vidow download page: keep it open until the download is finished, then click **Save to Computer**.
   </Step>
 </Steps>
 
@@ -55,15 +52,15 @@ The detection mechanism is identical regardless of the embed host. If the Vimeo 
 
 ## Quality options
 
-The renditions available for any given video depend on what the uploader submitted. Video Downloader Plus shows exactly what Vimeo's API provides — nothing more, nothing less.
+The renditions available for any given video depend on what the uploader submitted. The entries that show a quality are the ones that Vimeo's API provides.
 
-| Quality | Progressive MP4 | HLS |
-|---------|-----------------|-----|
-| 360p | Usually available | Available |
-| 480p | Usually available | Available |
-| 720p | Usually available | Available |
-| 1080p | Depends on uploader's plan | Available |
-| 1440p (2K) | Rare, Vimeo Pro and above | Depends on upload |
-| 4K | Rare, high-tier plans only | Depends on upload |
+| Quality | Availability |
+|---------|-------------|
+| 360p | Usually available |
+| 480p | Usually available |
+| 720p | Usually available |
+| 1080p | Depends on upload |
+| 1440p (2K) | Depends on upload |
+| 4K | Depends on upload |
 
 <Note>Vimeo restricts certain quality levels based on the creator's account tier. A video uploaded by a free Vimeo account may only offer up to 720p even if it was recorded in 4K. Video Downloader Plus surfaces exactly what Vimeo's API returns — it cannot unlock quality levels the platform has restricted.</Note>

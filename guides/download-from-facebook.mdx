@@ -4,15 +4,15 @@ sidebarTitle: "Download from Facebook"
 description: "Download Facebook videos in HD quality with the Video Downloader Plus browser extension. Detect and save public Facebook videos directly from your browser."
 ---
 
-Video Downloader Plus is a Facebook video downloader that works directly in your desktop browser. It monitors network traffic for the video streams Facebook loads when you play a video, then lets you save them to your device.
+Video Downloader Plus is a Facebook video downloader that works directly in your desktop browser. When you open the extension popup on a Facebook video, our server looks for the video at the address of the page.
+
+<Note>On Facebook, the whole video comes through the entry with the **Server Fetch** button. Saving it needs [Professional](/billing/plans). A free trial of Professional also works. Entries with a **Download** button and no quality are often only pieces of a few seconds.</Note>
 
 ## How Video Downloader Plus detects Facebook videos
 
-Facebook serves video content using two delivery methods: progressive MP4 downloads for shorter clips and HLS adaptive streaming for longer videos. Both are standard web formats, and Video Downloader Plus detects them the same way it detects video on any other site — by monitoring the network requests your browser makes while the page loads.
+While a Facebook video plays, your browser loads it in small pieces. Video Downloader Plus can list these pieces in the popup, but each one is usually only a part of the video.
 
-When you play a Facebook video, your browser fetches either an MP4 file or an HLS manifest from Facebook's servers. Video Downloader Plus intercepts those requests and surfaces the available streams in the extension popup.
-
-No Facebook-specific logic is needed. The detection is universal.
+That is why the whole video comes another way. When you open the popup, our server looks for the video at the address of the page. If it finds the video, the popup shows an entry with a **Server Fetch** button.
 
 ## How to download a Facebook video
 
@@ -21,7 +21,7 @@ No Facebook-specific logic is needed. The detection is universal.
     Go to facebook.com in Chrome. Video Downloader Plus is a desktop browser extension — it does not work in the Facebook mobile app or mobile browsers.
   </Step>
   <Step title="Navigate to the video">
-    Find the video you want to download. Click on it to open the video player. For Facebook Watch videos, navigate directly to the watch page.
+    Find the video you want to download. Open it on its own page, so that the address bar shows the address of this video. Our server looks for the video at that address.
   </Step>
   <Step title="Play the video">
     Press play. Facebook does not load the video stream until playback begins, so Video Downloader Plus needs the video to be playing to intercept the stream request.
@@ -29,31 +29,23 @@ No Facebook-specific logic is needed. The detection is universal.
   <Step title="Click the Video Downloader Plus icon">
     Once the stream loads, the Video Downloader Plus icon in your browser toolbar will light up. Click it to see the available download options.
   </Step>
-  <Step title="Select a quality and download">
-    Choose your preferred quality from the list, then click **Download**. If the Vidow download page opens, keep it open until the download is finished, then click **Save to Computer**.
+  <Step title="Use the Server Fetch entry">
+    The **Server Fetch** entry can take a few seconds to appear at the top of the list. Wait until the turning circle above the list is gone. If the entry does not appear, the video cannot be saved this way.
+
+    Click **Server Fetch**. A Vidow page opens and lists the files that our server found. Click **Download** next to the quality you want. A file marked **No sound** has only the picture. Keep the page open until the file is saved. Saving a file there needs Professional.
   </Step>
 </Steps>
 
 ## Available quality options
 
-Quality depends on what the video uploader provided when they posted to Facebook.
-
-| Quality | Availability |
-|---------|-------------|
-| 360p (SD) | Usually available |
-| 480p (SD) | Usually available |
-| 720p (HD) | Available if uploaded in HD |
-| 1080p (Full HD) | Available if uploaded in Full HD |
-
-<Note>Facebook may serve different quality options depending on your network speed and the original upload quality. Video Downloader Plus shows all streams it detects from the network.</Note>
+Quality depends on what the video uploader provided when they posted to Facebook. The page that **Server Fetch** opens lists the files our server found. We cannot promise a certain quality.
 
 ## Tips for downloading Facebook videos
 
 - **Use the desktop site** — Video Downloader Plus requires the full facebook.com desktop site. The mobile version (m.facebook.com) loads video differently and may not be detected.
 - **Play before clicking the icon** — The stream is only loaded after you press play. If the icon is not lit, start the video first.
-- **Private videos** — Video Downloader Plus can detect private videos if you are logged in and have permission to view them. The extension reads what your browser loads, so if Facebook shows you the video, Video Downloader Plus can detect it.
-- **Embedded Facebook videos** — Video Downloader Plus also works on external sites that embed the Facebook video player. Play the embedded video and then click the icon.
-- **Facebook Watch** — Videos on Facebook Watch are detected the same way. Navigate to the Watch tab, play the video, then click the icon.
+- **Embedded Facebook videos** — If another site shows a Facebook video inside its page, open the video on facebook.com and click the icon there.
+- **Facebook Watch** — Open the video itself, not only the Watch tab. Our server needs the address of the video.
 
 <Tip>If the Video Downloader Plus icon does not light up after playing the video, try refreshing the page and playing the video again from the start.</Tip>
 
@@ -61,16 +53,16 @@ Quality depends on what the video uploader provided when they posted to Facebook
 
 <AccordionGroup>
   <Accordion title="Does it work with Facebook Reels?">
-    Yes. Facebook Reels are served as MP4 files, which Video Downloader Plus detects through standard network monitoring. Open the Reel, let it play for a moment, then click the Video Downloader Plus icon.
+    Yes, with the **Server Fetch** button. Open the Reel, let it play for a moment, click the Video Downloader Plus icon, then click **Server Fetch**. Saving the file needs Professional.
   </Accordion>
   <Accordion title="Can I download private Facebook videos?">
-    Video Downloader Plus detects any video stream your browser loads. If you are logged in to Facebook and have permission to view a private video, Video Downloader Plus can detect and download it. If Facebook does not load the video for you (access denied), Video Downloader Plus cannot detect it either.
+    We cannot promise it. Our server looks for the video at the address of the page, and it never gets your Facebook login. So **Server Fetch** cannot open a private video, even when you can watch it yourself. Professional does not change this. Entries with a **Download** button and no quality are often only pieces of the video.
   </Accordion>
   <Accordion title="Why isn't the video being detected?">
-    The most common reasons are: the video has not started playing yet, you are on the mobile version of the site (m.facebook.com), or the video is actually hosted on another platform and embedded in a Facebook post. YouTube videos are not supported. For other embeds, the detection depends on the source platform's streaming format.
+    The most common reasons are: the video has not started playing yet, you are on the mobile version of the site (m.facebook.com), or the video is actually hosted on another platform and embedded in a Facebook post. YouTube videos are not supported. For other embeds, the detection depends on the source platform's streaming format. You can also open the popup when the icon is not lit and look for the **Server Fetch** entry.
   </Accordion>
   <Accordion title="Does it work with Facebook Watch?">
-    Yes. Facebook Watch uses the same video delivery infrastructure as regular Facebook videos. Navigate to the Watch page, play the video, and Video Downloader Plus will detect the stream.
+    It works the same way as for other Facebook videos. Open the video on its own page, play it, and use the entry with the **Server Fetch** button.
   </Accordion>
 </AccordionGroup>
 

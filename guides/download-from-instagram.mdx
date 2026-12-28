@@ -1,16 +1,18 @@
 ---
 title: "Instagram Video Downloader — Download Reels, Stories & Posts"
 sidebarTitle: "Download from Instagram"
-description: "Download Instagram Reels, Stories, and video posts with Video Downloader Plus. Free browser extension that detects Instagram video streams automatically."
+description: "Download Instagram Reels and video posts with Video Downloader Plus. Browser extension that detects Instagram video streams automatically."
 ---
 
-Video Downloader Plus works as an Instagram video downloader by monitoring the network requests your browser makes when Instagram loads a video. It detects Reels, video posts, and Stories without requiring any Instagram-specific integration — just standard network-level stream detection.
+Video Downloader Plus works as an Instagram video downloader in your desktop browser. When you open the extension popup on a Reel or video post, our server looks for the video at the address of the page.
+
+<Note>On Instagram, the whole video comes through the entry with the **Server Fetch** button. Saving it needs [Professional](/billing/plans). A free trial of Professional also works. Entries with a **Download** button and no quality are often only pieces of a few seconds.</Note>
 
 ## How Video Downloader Plus detects Instagram videos
 
-Instagram delivers all video content — Reels, video posts, Stories — as MP4 files served from their CDN. When you open a Reel or play a video post, your browser fetches an MP4 URL from Instagram's servers. Video Downloader Plus monitors those network requests and captures the URL as soon as the video loads.
+While an Instagram video plays, your browser loads it in small pieces. Video Downloader Plus can list these pieces in the popup, but each one is usually only a part of the video.
 
-Because this is standard MP4 delivery, Video Downloader Plus's universal detection handles it with no platform-specific logic required.
+That is why the whole video comes another way. When you open the popup, our server looks for the video at the address of the page. If it finds the video, the popup shows an entry with a **Server Fetch** button.
 
 ## How to download an Instagram video
 
@@ -19,7 +21,7 @@ Because this is standard MP4 delivery, Video Downloader Plus's universal detecti
     Go to instagram.com in Chrome. Video Downloader Plus is a desktop browser extension — it does not work in the Instagram mobile app.
   </Step>
   <Step title="Navigate to the video or Reel">
-    Click on a Reel, video post, or Story to open it. For Stories, tap through to the specific Story you want to download.
+    Click on a Reel or video post to open it, so that the address bar shows the address of this Reel or post. Our server looks for the video at that address.
   </Step>
   <Step title="Play the video">
     Instagram may not load the video stream until it starts playing. Let the video play for a moment to ensure the stream is loaded into your browser.
@@ -27,28 +29,24 @@ Because this is standard MP4 delivery, Video Downloader Plus's universal detecti
   <Step title="Click the Video Downloader Plus icon">
     Once Video Downloader Plus detects the stream, the icon in your browser toolbar lights up. Click it to see the download options.
   </Step>
-  <Step title="Download">
-    Select your preferred quality and click **Download**. If the Vidow download page opens, keep it open until the download is finished, then click **Save to Computer**.
+  <Step title="Use the Server Fetch entry">
+    The **Server Fetch** entry can take a few seconds to appear at the top of the list. Wait until the turning circle above the list is gone. If the entry does not appear, the video cannot be saved this way.
+
+    Click **Server Fetch**. A Vidow page opens and lists the files that our server found. Click **Download** next to the quality you want. A file marked **No sound** has only the picture. Keep the page open until the file is saved. Saving a file there needs Professional.
   </Step>
 </Steps>
 
 ## Available quality options
 
-| Content type | Typical quality |
-|-------------|----------------|
-| Reels | 720p–1080p |
-| Video posts | 720p–1080p |
-| Stories | 720p (depending on upload) |
+The page that **Server Fetch** opens lists the files our server found. We cannot promise a certain quality.
 
 <Note>Instagram re-encodes all uploaded videos. The actual quality available depends on the original upload quality and Instagram's encoding decisions for that content.</Note>
 
 ## Tips for downloading Instagram videos
 
 - **Use instagram.com on desktop** — Video Downloader Plus requires the full desktop site. The mobile version behaves differently and may not trigger stream detection reliably.
-- **Play the video first** — Instagram loads video streams lazily. The MP4 URL is not requested until the video actually plays, so Video Downloader Plus cannot detect it until playback begins.
+- **Play the video first** — Instagram loads the video only when it plays, and the icon lights up then.
 - **Reels in the feed** — If you want to download a Reel you see while scrolling, click into it to open the full Reel view and let it play before clicking the Video Downloader Plus icon.
-- **Stories** — Stories must be actively playing to be detected. Click through to the Story, let it start, then click the icon. Do not wait for the Story to fully finish before clicking.
-- **Scrolling through feed** — Video Downloader Plus also picks up videos that auto-play as you scroll. If an icon lights up while browsing, you can click it to download the last video that loaded.
 
 <Tip>If a Reel is not being detected, click directly into the Reel page (not just viewing it in feed) and let it play from the beginning. This ensures Instagram fully loads the video stream.</Tip>
 
@@ -56,13 +54,13 @@ Because this is standard MP4 delivery, Video Downloader Plus's universal detecti
 
 <AccordionGroup>
   <Accordion title="Does it work with Instagram Reels?">
-    Yes. Instagram Reels are delivered as MP4 files, and Video Downloader Plus detects them through standard network monitoring. Open the Reel, let it play, and the Video Downloader Plus icon will light up.
+    Yes, with the **Server Fetch** button. Open the Reel, let it play for a moment, click the Video Downloader Plus icon, then click **Server Fetch**. Saving the file needs Professional.
   </Accordion>
   <Accordion title="Can I download Instagram Stories?">
-    Yes, as long as you are viewing the Story while logged in to an account that can see it. Navigate to the Story, let it start playing, then click the Video Downloader Plus icon. Note that Stories from private accounts require you to be approved to follow that account.
+    We cannot promise it. Our server looks for the video at the address of the page, and it never gets your Instagram login. So **Server Fetch** cannot open a Story that needs a login, and it cannot open videos of private accounts. Professional does not change this. Entries with a **Download** button and no quality are often only pieces of the video.
   </Accordion>
   <Accordion title="Why do I need to play the video first?">
-    Instagram does not load the video stream until playback begins. This is a performance optimization on their end — the MP4 URL is not sent to your browser until you press play (or the video auto-plays). Video Downloader Plus can only detect streams that have already been loaded by your browser.
+    Instagram loads the video only when it plays, and the icon lights up then. The **MP4** entries that appear are usually only pieces of the video. The whole video comes through the entry with the **Server Fetch** button. You can also open the popup when the icon is not lit and look for this entry.
   </Accordion>
   <Accordion title="Does it work on the Instagram app?">
     No. Video Downloader Plus is a desktop browser extension for Chrome. It works on instagram.com in your desktop browser. It does not integrate with the Instagram iOS or Android app.
@@ -72,5 +70,5 @@ Because this is standard MP4 delivery, Video Downloader Plus's universal detecti
 ---
 
 <Card title="Get Video Downloader Plus for Chrome" icon="chrome" href="https://chromewebstore.google.com/detail/hkdmdpdhfaamhgaojpelccmeehpfljgf">
-  Install the Video Downloader Plus extension to start downloading Instagram Reels, Stories, and video posts.
+  Install the Video Downloader Plus extension to start downloading Instagram Reels and video posts.
 </Card>

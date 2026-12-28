@@ -1,16 +1,18 @@
 ---
 title: "TikTok Video Downloader — Save TikTok Videos in HD"
 sidebarTitle: "Download from TikTok"
-description: "Download TikTok videos with the Video Downloader Plus browser extension. Detect and save TikTok video streams directly from your desktop browser."
+description: "Download TikTok videos with the Video Downloader Plus browser extension. Detect TikTok video streams in your desktop browser, and see why they often cannot be saved."
 ---
 
-Video Downloader Plus lets you download TikTok videos by detecting the video streams that load in your browser when you watch a TikTok on the desktop site. No third-party tools, no paste-a-link services — just direct stream detection from the network traffic your browser already handles.
+Video Downloader Plus looks for TikTok videos while you watch them on the desktop site.
+
+<Warning>TikTok videos often cannot be saved at the moment, even with Professional. Please do not buy Professional only for TikTok.</Warning>
 
 ## How Video Downloader Plus detects TikTok videos
 
 TikTok serves video content as MP4 files. When you watch a TikTok on tiktok.com, your browser requests those MP4 files from TikTok's CDN. Video Downloader Plus monitors your browser's network traffic and captures these requests as they happen.
 
-This is the same universal detection mechanism Video Downloader Plus uses on many other sites. There is no TikTok-specific code: it watches what your browser loads. When you open the popup, our server may also look for the video at the address of the page.
+This is the same universal detection mechanism Video Downloader Plus uses on many other sites. There is no TikTok-specific code: it watches what your browser loads. When you open the popup, our server may also look for the video at the address of the page. A video that it finds has a **Server Fetch** button. This button opens a Vidow page with a list of files. Saving them needs Professional, but TikTok's files usually open only for our server, not for your browser. So they usually cannot be saved, even with Professional.
 
 ## How to download a TikTok video
 
@@ -27,19 +29,16 @@ This is the same universal detection mechanism Video Downloader Plus uses on man
   <Step title="Click the Video Downloader Plus icon">
     Once the video stream is detected, the Video Downloader Plus icon in your toolbar lights up. Click it to open the download panel.
   </Step>
-  <Step title="Select quality and download">
-    Choose your preferred quality from the available options and click **Download**. If the Vidow download page opens, keep it open until the download is finished, then click **Save to Computer**.
+  <Step title="Try an entry with Download">
+    If the popup shows an entry with a **Download** button, try this one: it does not need Professional. Then check that the file plays and has the full length. An entry with a **Server Fetch** button needs Professional and usually does not save TikTok videos.
+
+    If the Vidow download page opens, keep it open until the download is finished, then click **Save to Computer**.
   </Step>
 </Steps>
 
 ## Available quality options
 
-| Quality | Availability |
-|---------|-------------|
-| 720p | Typically available |
-| 1080p | Available for most videos |
-
-<Note>TikTok's available qualities depend on the original upload and how TikTok encodes each video. Video Downloader Plus shows all streams it detects — there may be more than one quality option.</Note>
+TikTok's available qualities depend on the original upload and how TikTok encodes each video. We cannot promise a certain quality.
 
 ## Tips for downloading TikTok videos
 
@@ -55,10 +54,10 @@ This is the same universal detection mechanism Video Downloader Plus uses on man
 
 <AccordionGroup>
   <Accordion title="Can I download TikTok videos without a watermark?">
-    Video Downloader Plus downloads the video stream as TikTok delivers it to your browser. Whether a watermark appears depends on what TikTok encodes into the video stream itself. Video Downloader Plus does not add or remove watermarks — it saves exactly what TikTok sends.
+    If a TikTok video can be saved, you get the video as TikTok delivers it to your browser. Whether a watermark appears depends on what TikTok encodes into the video stream itself. Video Downloader Plus does not add or remove watermarks — it saves exactly what TikTok sends.
   </Accordion>
   <Accordion title="Does it work on the TikTok app?">
-    No. Video Downloader Plus is a Chrome desktop browser extension. It works on tiktok.com in your desktop browser and does not integrate with the TikTok iOS or Android app.
+    No. Video Downloader Plus is a Chrome desktop browser extension. It runs on tiktok.com in your desktop browser and does not integrate with the TikTok iOS or Android app.
   </Accordion>
   <Accordion title="Why isn't the video being detected?">
     The most common reasons: the video has not started playing yet, you are on a mobile browser where the extension does not run, or the video page has not fully loaded. Try refreshing the page, waiting for the video to auto-play, and then clicking the icon.
@@ -71,5 +70,5 @@ This is the same universal detection mechanism Video Downloader Plus uses on man
 ---
 
 <Card title="Get Video Downloader Plus for Chrome" icon="chrome" href="https://chromewebstore.google.com/detail/hkdmdpdhfaamhgaojpelccmeehpfljgf">
-  Install the Video Downloader Plus extension to start downloading TikTok videos from your desktop browser.
+  Install the Video Downloader Plus extension in your desktop browser.
 </Card>
